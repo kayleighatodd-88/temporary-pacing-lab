@@ -346,7 +346,7 @@ h1,h2,h3,h4{font-family:"Atkinson Hyperlegible Next", "Segoe UI", "Helvetica Neu
         <button class="btn sm" id="tbSim" aria-pressed="false">Pause simulation</button>
       </div>
       <div class="legend" id="legend" hidden>
-        <span>On the ECG: P sinus · pP paced P · F flutter wave · R conducted · J junctional · JE/VE escape · V paced QRS · Fu fusion · ✕ no capture · ps pseudofusion</span>
+        <span>On the ECG: P sinus · pP paced P · rP retrograde P · F flutter wave · R conducted · J junctional · JE/VE escape · V paced QRS · Fu fusion · ✕ no capture · ps pseudofusion</span>
         <span>Device markers: AS/VS sensed · AP/VP paced · AR refractory sense · * sensed non-cardiac signal</span>
       </div>
     </section>
@@ -405,7 +405,8 @@ function defaultPatient() {
   return { age: 'infant', rhythm: 'sinus', atrialRate: 130, sinusVar: 0, junctionalRate: 150, tachRate: 300,
     av: 'intact', pr: 110, prVar: 0, maxCond: 220, escape: 'junctional', escapeRate: 60, pvcRate: 0, contractility: 1,
     wRatio: 4, m2Ratio: 3, aConn: 'on', vConn: 'on', aThr: 1.5, vThr: 2, aAmp: 3, vAmp: 8, aNoise: 0, vNoise: 0, tWave: 0.12,
-    instability: 0, aLOCp: 0, vLOCp: 0, rapOutcome: 'terminate', conceal: 0.5 };
+    instability: 0, aLOCp: 0, vLOCp: 0, rapOutcome: 'terminate', conceal: 0.5,
+    retro: 0, pvcCoupling: 0 }; // retro: ventriculoatrial conduction time in ms (0 = none); pvcCoupling: fixed PVC delay after a beat in ms (0 = random)
 }
 function defaultDevice() {
   return { on: true, mode: 'DDD', rate: 80, aOut: 10, vOut: 10, aSens: 0.5, vSens: 2,
@@ -453,7 +454,7 @@ function createSim() {
     S.h = { nextSinus: 300, aRef: 0, lastA: -1e9, lastV: -1e9, prevV: -1e9, vRef: 0, avnRef: 0, lastCondA: -1e9, wenck: 0, m2: 0,
       nextJx: 400, nextEsc: 1e9, nextTach: 200, tachOn: p.rhythm === 'aflutter', afOn: p.rhythm === 'afib', nextAF: 100,
       pending: [], signals: [], nextNoise: { A: 300, V: 500 }, noiseBurst: { A: 0, V: 0 }, nextPVC: 1e9,
-      connOpen: { A: false, V: false }, connNext: { A: 800, V: 900 }, rapGood: 0, ej: [], asysLogged: false, lowMapSince: null };
+      connOpen: { A: false, V: false }, connNext: { A: 800, V: 900 }, rapGood: 0, ej: [], asysLogged: false, lowMapSince: null, retroAt: null };
     S.h.nextEsc = p.escape === 'none' ? 1e12 : 60000 / p.escapeRate;
     if (p.pvcRate > 0) S.h.nextPVC = 2000;
     S.pm = { lastA: 0, lastV: 0, lastAPace: -1e9, avStart: null, avSensed: false, aRefUntil: 0, vRefUntil: 0, vBlankUntil: 0, aSensedCycle: false, lastRap: -1e9 };
@@ -517,6 +518,8 @@ function createSim() {
     h.lastA = t; h.aRef = t + (kind === 'tach' ? 110 : 150);
     if (p.atrialRate > 0 && kind !== 'tach') h.nextSinus = t + sinusCL();
     if (kind === 'paced') ev.sensed = 'paced'; else schedSignal('A', t + 15, p.aAmp * (0.95 + R() * 0.1), 'P', ev);
+    if (kind === 'retro') return ev; // came up through the AV node, so it does not go back down
+    h.retroAt = null; h.lastAnteA = t;
     tryConduct(t, ev);
     return ev;
   }
@@ -555,6 +558,8 @@ function createSim() {
     h.nextEsc = p.escape === 'none' ? 1e12 : t + 60000 / p.escapeRate;
     if (p.rhythm === 'junctional') h.nextJx = t + 60000 / p.junctionalRate;
     if (kind !== 'conducted' && kind !== 'paced' && kind !== 'fusion') h.avnRef = Math.max(h.avnRef, t + (p.conceal == null ? 0.5 : p.conceal) * 60000 / p.maxCond);
+    // retrograde (VA) conduction: blocked when a forward P wave has just entered the AV node
+    if (p.retro > 0 && !h.tachOn && !h.afOn && !(t - h.lastAnteA < 350)) h.retroAt = t + p.retro;
     if (kind === 'paced' || kind === 'fusion') ev.sensed = 'paced';
     else schedSignal('V', t + 25, p.vAmp * (morphOf(kind) === 'wide' ? 1.1 : 1) * (0.95 + R() * 0.1), 'R', ev);
     schedSignal('V', t + ev.qt * 0.95, p.vAmp * p.tWave * (kind === 'paced' ? 1.4 : 1), 'T', ev);
@@ -593,7 +598,8 @@ function createSim() {
     }
     if (p.rhythm === 'junctional' && t >= h.nextJx) { if (!ventDepol(t, 'junctional')) h.nextJx = t + 60000 / p.junctionalRate; }
     if (p.escape !== 'none' && t >= h.nextEsc) { if (!ventDepol(t, p.escape === 'junctional' ? 'escapeJ' : 'escapeV')) h.nextEsc = t + 60000 / p.escapeRate; }
-    if (p.pvcRate > 0 && t >= h.nextPVC) { if (t - h.lastV > 320) ventDepol(t, 'pvc'); h.nextPVC = t + (-Math.log(1 - R() * 0.98)) * 60000 / p.pvcRate; }
+    if (h.retroAt != null && t >= h.retroAt) { h.retroAt = null; atrialDepol(t, 'retro'); }
+    if (p.pvcRate > 0 && t >= h.nextPVC && (!p.pvcCoupling || t - h.lastV === p.pvcCoupling)) { if (t - h.lastV > 320) ventDepol(t, 'pvc'); h.nextPVC = t + (-Math.log(1 - R() * 0.98)) * 60000 / p.pvcRate; }
     if (h.pending.length) {
       for (let i = h.pending.length - 1; i >= 0; i--) {
         const c = h.pending[i];
@@ -932,6 +938,9 @@ function createSim() {
     const esc = cnt(E, e => e.type === 'V' && (e.kind === 'escapeJ' || e.kind === 'escapeV'));
     if (esc) add(`${esc} escape beat${esc > 1 ? 's' : ''}: the patient’s own backup pacemaker fired because nothing faster arrived.`, 'info');
     const pvc = cnt(E, e => e.type === 'V' && e.kind === 'pvc'); if (pvc) add(`${pvc} premature ventricular beat${pvc > 1 ? 's' : ''}.`, 'info');
+    const rP = E.filter(e => e.type === 'A' && e.kind === 'retro'), rTracked = cnt(rP, e => e.sensed === 'sensed');
+    if (rTracked >= 3 && S.effMode() === 'DDD') add('Pacemaker-mediated tachycardia: each paced ventricular beat conducts backward to the atrium, the pacemaker senses that retrograde P wave and paces the ventricle again. A PVARP longer than the retrograde conduction time makes the pacemaker ignore it.', 'warn');
+    else if (rP.length) add(`${rP.length} retrograde P wave${rP.length > 1 ? 's' : ''}: ventricular beats conducted backward to the atrium.`, 'info');
     if (S.h.tachOn) add('A re-entrant atrial tachycardia is running; AV-node refractoriness limits how many atrial beats reach the ventricles.', 'info');
     if (S.h.afOn) add('Atrial fibrillation: disorganized atrial activity with irregular ventricular conduction.', 'warn');
     const re = E.filter(e => e.type === 'RAPEND').pop();
@@ -1536,6 +1545,7 @@ function aII(e, dt) {
   switch (e.kind) {
     case 'sinus': return dt < 0 || dt > 110 ? 0 : g(dt, 45, 15, 0.15);
     case 'paced': return dt < 0 || dt > 130 ? 0 : g(dt, 52, 18, 0.14);
+    case 'retro': return dt < 0 || dt > 110 ? 0 : g(dt, 45, 15, -0.15);
     case 'tach': if (e.tachRate >= 240) { if (dt < 0 || dt >= e.cl) return 0; const f = dt / e.cl; return f < 0.72 ? 0.09 - 0.30 * (f / 0.72) : -0.21 + 0.30 * ((f - 0.72) / 0.28); } return dt < 0 || dt > 110 ? 0 : g(dt, 40, 14, -0.13);
     case 'af': return dt < 0 || dt > 120 ? 0 : g(dt, 40, 22, (e.id % 2 ? 0.06 : -0.05));
   }
@@ -1623,7 +1633,7 @@ function renderStrip(ctx, W, H, tEnd, o) {
   ctx.font = '600 12px "Atkinson Hyperlegible Next", Arial, sans-serif'; ctx.textAlign = 'center';
   ctx.fillStyle = COL.text; ctx.textAlign = 'left'; ctx.fillText('II', 8, laneII.y + 15); ctx.textAlign = 'center';
   if (o.events) {
-    const aLab = { sinus: 'P', paced: 'pP', tach: 'F' }, vLab = { conducted: 'R', junctional: 'J', escapeJ: 'JE', escapeV: 'VE', pvc: 'PVC', paced: 'V', fusion: 'Fu' };
+    const aLab = { sinus: 'P', paced: 'pP', tach: 'F', retro: 'rP' }, vLab = { conducted: 'R', junctional: 'J', escapeJ: 'JE', escapeV: 'VE', pvc: 'PVC', paced: 'V', fusion: 'Fu' };
     A.forEach(e => { const l = aLab[e.kind]; if (!l) return; const x = (e.t - tStart) * pxPerMs + (e.kind === 'tach' ? 4 : 18); if (x < 10 || x > W - 5) return; ctx.fillStyle = COL.aLbl; ctx.fillText(l, x, laneII.y + 16); });
     V.forEach(e => { const x = (e.t - tStart) * pxPerMs + (e.morph === 'narrow' ? 26 : 60); if (x < 10 || x > W - 5) return; ctx.fillStyle = COL.vLbl; ctx.fillText(vLab[e.kind] || '', x, laneII.y + 31); });
     evs.filter(e => (e.type === 'AP' || e.type === 'VP') && !e.captured).forEach(e => {
@@ -2135,7 +2145,7 @@ function buildReference() {
   <p><b>The fence.</b> ${K} Sensitivity is a fence the pacemaker looks over. For the V channel, you want to see the trees (QRS) but not the bushes (P and T waves). Lower fence = more sensitive. Undersensing = fence too high = overpacing; fix by lowering the number. Oversensing = fence too low, sees bushes and grass = underpacing; fix by raising the number.</p>
   <h3>Rapid atrial pacing</h3><p>${M} For atrial use only: verify atrial wires on the atrial channel. Defibrillator immediately available. Highlight Rapid Atrial Pacing, press ENTER (RAP screen opens at 250 ppm; range 80–800), set the rate, press and HOLD ENTER to deliver AOO at the current A output; release to stop (or 2 minutes); previous settings resume within 3 s. RAP may cause tachycardia, acceleration, or fibrillation. ${K} Competency form: 20 mA, rate 20–30% faster than the intrinsic atrial rate, up to 10 seconds, then abruptly stop. ${G} Re-entrant rhythms (flutter, SVT) may terminate; automatic rhythms such as JET are only transiently suppressed.</p>
   <h3>Troubleshooting</h3><ul><li>${G} Failure to capture: spike without P/QRS. Raise output, check threshold, consider wire problems.</li><li>${G} Undersensing: too much pacing, spikes ignore native beats. Lower the mV number.</li><li>${G} Oversensing: missing pacing, pauses. Raise the mV number, look for noise or loose connections.</li><li>${G} Failure to pace: device off, battery, open circuit. ${K} Not working? Check connections; try switching the poles.</li><li>${K} Can’t see P waves? Record an atrial ECG from the atrial wires.</li></ul>
-  <h3>Simulation simplifications</h3><ul><li>${Sm} Automatic AV interval, upper rate and PVARP use approximate formulas.</li><li>${Sm} Nominal values: rate 80, outputs 10 mA, A 0.5 mV, V 2.0 mV. DOO uses A 20 / V 25 mA at the current rate.</li><li>${Sm} Reversed wire polarity raises the threshold by 60%.</li><li>${Sm} Fixed refractory periods; no crosstalk, safety pacing, PMT or retrograde conduction. No ventricular pacing during RAP (AOO).</li><li>${Sm} RAP is “adequate” after 6+ captured beats at ≥ 1.08× the flutter rate; outcome set by the instructor. Arterial pressure is illustrative.</li></ul>
+  <h3>Simulation simplifications</h3><ul><li>${Sm} Automatic AV interval, upper rate and PVARP use approximate formulas.</li><li>${Sm} Nominal values: rate 80, outputs 10 mA, A 0.5 mV, V 2.0 mV. DOO uses A 20 / V 25 mA at the current rate.</li><li>${Sm} Reversed wire polarity raises the threshold by 60%.</li><li>${Sm} Fixed refractory periods; no crosstalk or safety pacing. Retrograde conduction and pacemaker-mediated tachycardia (PMT) occur only in Teach lesson 14. No ventricular pacing during RAP (AOO).</li><li>${Sm} RAP is “adequate” after 6+ captured beats at ≥ 1.08× the flutter rate; outcome set by the instructor. Arterial pressure is illustrative.</li></ul>
   <p class="muted small">Sources: Medtronic 5392 Reference Guide (2024); PCICS/SPCN Care of the Patient with Temporary Pacemaker (2016); TCPCHD Temporary Pacing Basics presentation and APP competency forms.</p>`;
 }
 
