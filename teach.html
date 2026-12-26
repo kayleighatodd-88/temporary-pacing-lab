@@ -282,6 +282,62 @@ h1,h2,h3,h4{font-family:"Atkinson Hyperlegible Next", "Segoe UI", "Helvetica Neu
 
 /* PAA-THEME:END */
 </style>
+<style id="teach-lesson">
+/* Lesson panel: teal = active learning. Red box = look here. */
+:root{ --les:#0E6B66; --les-ink:#FFFFFF; --les-bg:#E4F2F0; --les-line:#9CCBC6; --les-text:#0A4F4B; --look:#D4211A; --atr:#1F5FBF; --ven:#8A3FA0; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --les-bg:#12302E; --les-line:#2C6660; --les-text:#8FD8D0; --look:#FF5A4F; --atr:#8DB8FF; --ven:#DBA3EE; } }
+:root[data-theme="dark"]{ --les-bg:#12302E; --les-line:#2C6660; --les-text:#8FD8D0; --look:#FF5A4F; --atr:#8DB8FF; --ven:#DBA3EE; }
+.lesson{ background:var(--les-bg); border:2px solid var(--les); padding:0; overflow:clip; }
+.les-head{ background:var(--les); color:var(--les-ink); padding:9px 14px; display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; justify-content:space-between; }
+.les-head .kick{ display:block; font-size:12.5px; font-weight:700; opacity:.92; }
+.les-head h2{ margin:0; color:inherit; font-size:18px; }
+.les-head .btn{ background:transparent; color:inherit; border-color:rgba(255,255,255,.65); }
+.les-head .btn:hover, #tList[aria-expanded="true"]{ background:#FFFFFF; color:#0A4F4B; border-color:#FFFFFF; }
+.les-body{ padding:12px 14px 14px; }
+.les-pick{ padding:12px 14px; border-bottom:1px solid var(--les-line); background:var(--panel); }
+.lesson .stepbox{ background:var(--panel); border-left:5px solid var(--les); font-size:16px; }
+.lesson .stepbox .do{ color:var(--les-text); font-size:16.5px; }
+.lesson .steps i{ background:var(--les-line); } .lesson .steps i.done{ background:var(--good); } .lesson .steps i.cur{ background:var(--les); outline:2px solid var(--les); outline-offset:1px; }
+.lesson .btn.accent{ background:var(--les); border-color:var(--les); color:#FFFFFF; }
+.lesson.min .les-body{ padding:9px 14px; display:flex; gap:12px; align-items:center; justify-content:space-between; }
+.lesson.min .now{ margin:0; font-weight:700; font-size:14.5px; }
+.lessonlist button[aria-current="true"]{ border-color:var(--les); box-shadow:inset 4px 0 0 var(--les); } .lessonlist .n{ color:var(--les-text); }
+.lessonlist{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); }
+.hl{ animation:hlteal 1.2s ease-in-out infinite; }
+@keyframes hlteal{ 0%,100%{ box-shadow:0 0 0 3px rgba(14,107,102,.95); } 50%{ box-shadow:0 0 0 8px rgba(14,107,102,.3); } }
+@media (prefers-reduced-motion: reduce){ .hl{ box-shadow:0 0 0 4px rgba(14,107,102,.95); } }
+.look{ outline:4px solid #D4211A !important; outline-offset:3px; box-shadow:0 0 0 3px #FFFFFF !important; border-radius:8px; position:relative; z-index:2; }
+.lcd .look{ outline-offset:-1px; box-shadow:none !important; border-radius:5px; }
+.ekey.round.look{ border-radius:50%; }
+.lookline{ margin-top:8px; font-size:14px; display:flex; gap:8px; align-items:flex-start; justify-content:space-between; }
+.lookline > span::before{ content:""; display:inline-block; width:13px; height:13px; border:3px solid var(--look); margin-right:7px; vertical-align:-1px; }
+.lookline .btn{ flex:none; }
+.below{ grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); }
+.below.wires{ grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); }
+@media (max-width:1100px){ .below, .below.wires{ grid-template-columns:minmax(0,1fr); } }
+.foldhead{ display:flex; justify-content:space-between; align-items:center; gap:10px; } .foldhead h2{ margin:0; }
+#bedsideFold{ margin-top:10px; }
+/* Philips-style patient monitor */
+.monitor{ border:10px solid #D9DEE2; border-bottom-width:14px; border-radius:16px; box-shadow:0 0 0 1px #9AA4AC, 0 8px 20px rgba(20,30,40,.16); background:#000; }
+.mon-head{ background:#10181F; color:#DCE6EE; flex-wrap:wrap; }
+.mon-head .right{ display:flex; gap:10px; align-items:center; margin-left:auto; }
+#tbEvents{ background:#1F3A52; color:#FFFFFF; border-color:#7FB2DA; min-height:34px; }
+#tbEvents[aria-pressed="true"]{ background:#7FE7FF; color:#04121A; border-color:#7FE7FF; }
+.mon-canvas-wrap{ height:340px; }
+.vital .k{ font-size:13px; } .vital.hr .v{ font-size:46px; } .vital.abp .v{ font-size:25px; }
+.vital.look{ border-radius:4px; }
+.mon-tools .btn{ border-radius:4px; background:#26323D; border-color:#53626F; }
+.legend{ background:#071019; }
+/* figures inside steps */
+.fig{ margin:4px 0 10px; } .fig svg{ width:100%; max-width:560px; height:auto; display:block; } .fig figcaption{ font-size:13px; color:var(--muted); margin-top:4px; }
+table.modes{ border-collapse:collapse; width:100%; margin:2px 0 10px; font-size:14.5px; }
+table.modes th, table.modes td{ text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; } table.modes td:nth-child(2){ font-weight:800; }
+/* wire diagram */
+.wirefig{ margin:0 0 12px; } .wirefig svg{ max-width:none; }
+.wirefig g[data-w]{ transition:opacity .2s; }
+.wirefig[data-focus="A"] g[data-w="V"], .wirefig[data-focus="V"] g[data-w="A"]{ opacity:.16; }
+.wirefig figcaption{ font-size:14px; margin-top:8px; } .wirefig .a{ color:var(--atr); } .wirefig .v{ color:var(--ven); }
+</style>
 </head>
 <body>
 <header class="top">
@@ -299,10 +355,10 @@ h1,h2,h3,h4{font-family:"Atkinson Hyperlegible Next", "Segoe UI", "Helvetica Neu
           <button class="ekey" id="kOnOff" aria-label="On/off key"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M6 4.5a7 7 0 1 0 8 0" fill="none" stroke="#26313B" stroke-width="2" stroke-linecap="round"/><path d="M10 2v8" stroke="#26313B" stroke-width="2" stroke-linecap="round"/></svg></button></div>
         <div class="epg-grid">
           <div class="lcd lcd-u" id="lcdU">
-            <div class="leds"><span class="ledg"><span class="led pace" id="ledAP"><i></i>PACE</span><span class="ch">A</span><span class="led sense" id="ledAS"><i></i>SENSE</span></span><span class="ledg"><span class="led pace" id="ledVP"><i></i>PACE</span><span class="ch">V</span><span class="led sense" id="ledVS"><i></i>SENSE</span></span></div>
-            <div class="urow"><svg id="fanR" width="44" height="50" viewBox="4 2 50 54" aria-hidden="true"></svg><div><div class="lab">RATE</div><div class="seg" id="segR"></div><div class="unit">min⁻¹ ppm</div></div></div>
-            <div class="urow"><svg id="fanA" width="44" height="50" viewBox="4 2 50 54" aria-hidden="true"></svg><div><div class="lab">A OUTPUT</div><div class="seg" id="segA"></div><div class="unit">mA</div></div></div>
-            <div class="urow"><svg id="fanV" width="44" height="50" viewBox="4 2 50 54" aria-hidden="true"></svg><div><div class="lab">V OUTPUT</div><div class="seg" id="segV"></div><div class="unit">mA</div></div></div>
+            <div class="leds" id="ledRow"><span class="ledg"><span class="led pace" id="ledAP"><i></i>PACE</span><span class="ch">A</span><span class="led sense" id="ledAS"><i></i>SENSE</span></span><span class="ledg"><span class="led pace" id="ledVP"><i></i>PACE</span><span class="ch">V</span><span class="led sense" id="ledVS"><i></i>SENSE</span></span></div>
+            <div class="urow" id="rowR"><svg id="fanR" width="44" height="50" viewBox="4 2 50 54" aria-hidden="true"></svg><div><div class="lab">RATE</div><div class="seg" id="segR"></div><div class="unit">min⁻¹ ppm</div></div></div>
+            <div class="urow" id="rowA"><svg id="fanA" width="44" height="50" viewBox="4 2 50 54" aria-hidden="true"></svg><div><div class="lab">A OUTPUT</div><div class="seg" id="segA"></div><div class="unit">mA</div></div></div>
+            <div class="urow" id="rowV"><svg id="fanV" width="44" height="50" viewBox="4 2 50 54" aria-hidden="true"></svg><div><div class="lab">V OUTPUT</div><div class="seg" id="segV"></div><div class="unit">mA</div></div></div>
             <div class="ustatus"><span id="stMode">DDD</span><span id="stFlags"></span><span class="sp"></span><span id="stBatt"></span><span class="lockbox" id="stLock" hidden><svg width="20" height="12" viewBox="0 0 20 12"><rect x="1" y="5" width="8" height="6.4" rx="1" fill="#18211E"/><path d="M2.6 5V3.4a2.4 2.4 0 0 1 4.8 0V5" fill="none" stroke="#18211E" stroke-width="1.4"/><path d="M11 6h7M15.5 3.5 18 6l-2.5 2.5" fill="none" stroke="#18211E" stroke-width="1.4"/></svg></span></div>
           </div>
           <div class="keycol">
@@ -330,13 +386,13 @@ h1,h2,h3,h4{font-family:"Atkinson Hyperlegible Next", "Segoe UI", "Helvetica Neu
 
   <div class="maincol">
     <section class="monitor" aria-label="Bedside monitor">
-      <div class="mon-head"><span id="monTitle">Bedside monitor</span><span id="monAlarm" class="alarm" hidden></span></div>
+      <div class="mon-head"><span id="monTitle">Patient monitor</span><span class="right"><span id="monAlarm" class="alarm" hidden></span><button class="btn sm" id="tbEvents" aria-pressed="false">Show electrical events</button></span></div>
       <div class="mon-body">
         <div class="mon-canvas-wrap"><canvas id="ecg" role="img" aria-label="Scrolling ECG lead II, atrial electrogram and arterial pressure"></canvas>
           <div class="nosig" id="noSig" hidden><span>No ECG signal. The patient is not connected to the bedside monitor.</span><button class="btn primary" id="btnMonitor">Connect patient to bedside monitor</button></div></div>
         <div class="vitals">
-          <div class="vital hr"><div class="k">HR (ECG)</div><div class="v" id="vHR">---</div></div>
-          <div class="vital abp"><div class="k">ABP (simulated)</div><div class="v" id="vABP">--/--</div><div class="m" id="vMAP">(--)</div></div>
+          <div class="vital hr" id="vitHR"><div class="k">HR (ECG)</div><div class="v" id="vHR">---</div></div>
+          <div class="vital abp" id="vitABP"><div class="k">ABP (simulated)</div><div class="v" id="vABP">--/--</div><div class="m" id="vMAP">(--)</div></div>
           <div class="vital md"><div class="k">Pacemaker</div><div class="v" id="vMode">--</div></div>
         </div>
       </div>
@@ -347,7 +403,6 @@ h1,h2,h3,h4{font-family:"Atkinson Hyperlegible Next", "Segoe UI", "Helvetica Neu
         <select id="tbSpeed" aria-label="Sweep speed"><option value="25">25 mm/s</option><option value="50">50 mm/s</option></select>
         <button class="btn sm" id="tbAEG" aria-pressed="true">Atrial ECG</button>
         <button class="btn sm" id="tbART" aria-pressed="true">Arterial line</button>
-        <button class="btn sm" id="tbEvents" aria-pressed="false">Show electrical events</button>
         <button class="btn sm" id="tbExpl" aria-pressed="true">Show explanation</button>
         <button class="btn sm" id="tbSim" aria-pressed="false">Pause simulation</button>
       </div>
@@ -362,7 +417,7 @@ h1,h2,h3,h4{font-family:"Atkinson Hyperlegible Next", "Segoe UI", "Helvetica Neu
         <section class="card setup" id="setupCard" hidden></section>
         <section class="card" id="explCard"><h2>What just happened</h2><div class="muted small" id="lastAdj" style="margin-bottom:8px"></div><ul class="expl-list" id="explList"></ul><p class="muted" id="explOff" hidden style="margin:0">Explanations are off.</p></section>
         <section class="card fence" id="fenceCard"><h2>Sensing: the fence</h2><p class="muted small" style="margin:0 0 6px">The sensitivity setting is a fence. The pacemaker only “sees” what is taller than the fence. Lower fence (smaller mV) = sees more = <b>more sensitive</b>. Higher fence (larger mV) = sees less = <b>less sensitive</b>.</p><details class="fence-ex" id="fenceEx" open></details><div id="fenceA"></div><div id="fenceV" style="margin-top:8px"></div></section>
-        <section class="card" id="bedsideCard"><h2>Bedside actions</h2><div class="row" id="bedsideBtns"></div><p class="muted small" style="margin:8px 0 0">Actions are recorded.</p></section>
+        <section class="card" id="bedsideCard"><div class="foldhead"><h2>Bedside actions</h2><button class="btn sm" id="bedsideToggle" aria-expanded="false" aria-controls="bedsideFold">Show</button></div><div id="bedsideFold" hidden><div class="row" id="bedsideBtns"></div><p class="muted small" style="margin:8px 0 0">Actions are recorded.</p></div></section>
       </div>
     </div>
   </div>
@@ -1683,6 +1738,19 @@ function renderStrip(ctx, W, H, tEnd, o) {
     }
     ctx.stroke();
   }
+  // red "look here" boxes (teaching): o.look = { ev: event test, lane: 'II' | 'aeg' | 'art' }
+  if (o.look) {
+    ctx.lineWidth = 3; ctx.strokeStyle = '#FF3B30'; ctx.setLineDash([]);
+    const L = { II: laneII, aeg: laneA, art: laneP }[o.look.lane];
+    if (L && L.h > 0) ctx.strokeRect(2, L.y + 2, W - 4, L.h - 4);
+    if (o.look.ev) evs.filter(o.look.ev).filter(e => (e.t - tStart) * pxPerMs < W - 12).slice(-3).forEach(e => {
+      const x = (e.t - tStart) * pxPerMs;
+      if (e.type === 'MK' && o.events) { ctx.strokeRect(x - 15, laneMK.y - 2, 30, laneMK.h + 3); return; }
+      const [b, a] = o.look.span || (e.type === 'V' ? (e.morph === 'narrow' ? [40, 130] : [40, 260]) : e.type === 'A' ? [25, 120] : [35, 125]);
+      const x0 = x - b * pxPerMs, w = Math.max(24, (a + b) * pxPerMs);
+      ctx.strokeRect(x0, laneII.y + 4, w, laneII.h - 8);
+    });
+  }
   // calipers
   const c = o.calip;
   if (c && c.x1 != null && c.x2 != null) {
@@ -1709,7 +1777,7 @@ function sizeMonitor() {
 new ResizeObserver(sizeMonitor).observe(mon.cv);
 function drawMonitor() {
   const ctx = mon.ctx; ctx.setTransform(mon.dpr, 0, 0, mon.dpr, 0, 0);
-  renderStrip(ctx, mon.W, mon.H, APP.freeze ? APP.freezeT : S.t, { speed: APP.speed, aeg: APP.showAEG, art: APP.showART, events: APP.showEvents, calip: APP.freeze ? APP.calip : null });
+  renderStrip(ctx, mon.W, mon.H, APP.freeze ? APP.freezeT : S.t, { speed: APP.speed, aeg: APP.showAEG, art: APP.showART, events: APP.showEvents, look: APP.look, calip: APP.freeze ? APP.calip : null });
 }
 function caliperBind(cv, getStore) {
   const pos = e => { const r = cv.getBoundingClientRect(); const cssW = cv === mon.cv ? mon.W : cv.width / (window.devicePixelRatio || 1); return (e.clientX - r.left) * (cssW / r.width); };
@@ -1734,7 +1802,7 @@ function renderVitals() {
     const el = $('monAlarm'); el.hidden = !al; if (al) { el.className = 'alarm ' + al[0]; el.textContent = al[1]; }
   }
   const d = S.d; $('vMode').textContent = !d.on ? 'OFF' : S.rt.pauseHeld ? 'PAUSED' : S.rt.rapOn ? 'RAP' : S.effMode();
-  $('monTitle').textContent = `Bedside monitor · ${AGE[S.p.age].label} · alarm limits ${AGE[S.p.age].lo}–${AGE[S.p.age].hi}`;
+  $('monTitle').textContent = `Patient monitor (Philips-style) · ${AGE[S.p.age].label} · alarm limits ${AGE[S.p.age].lo}–${AGE[S.p.age].hi}`;
 }
 function renderExplanation() {
   const on = APP.showExpl;
@@ -1918,12 +1986,52 @@ function chestSVG(cfg) {
       : `${!bip ? `${lbl(430, 52, 'end', 'Skin ground', 'wire')}${lead(392, 72, 292, 146)}` : ''}`}
   </svg>`;
 }
+// Teach mode: right and left-sided wires, colour-coded. Viewer faces the patient, so the patient's right is on the viewer's left.
+function wireFigure() {
+  const A = '#1F5FBF', V = '#8A3FA0', F = 'font-family="Atkinson Hyperlegible Next, Arial, sans-serif"';
+  const pair = (c, d1, d2, dots) => `<g fill="none" stroke-linecap="round"><path d="${d1}" stroke="#fff" stroke-width="8"/><path d="${d2}" stroke="#fff" stroke-width="8"/><path d="${d1}" stroke="${c}" stroke-width="4.200"/><path d="${d2}" stroke="${c}" stroke-width="4.200"/></g>${dots.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="6.500" fill="${c}" stroke="#fff" stroke-width="2.200"/>`).join('')}`;
+  const exit = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="6" ry="4" fill="#7B3B2B"/>`;
+  const conn = (x, y, c) => `<rect x="${x - 27}" y="${y}" width="54" height="22" rx="4" fill="#fff" stroke="${c}" stroke-width="3"/><path d="M${x - 18} ${y + 11}h10M${x + 8} ${y + 11}h10M${x + 13} ${y + 6}v10" stroke="#1E2A36" stroke-width="2.400"/>`;
+  const tag = (x, t1, t2, c) => `<rect x="${x}" y="10" width="212" height="58" rx="8" fill="${c}"/><text x="${x + 106}" y="34" text-anchor="middle" font-size="18" font-weight="800" ${F} fill="#fff">${t1}</text><text x="${x + 106}" y="56" text-anchor="middle" font-size="15.500" font-weight="700" ${F} fill="#fff">${t2}</text>`;
+  const svg = `<svg viewBox="0 0 600 640" role="img" aria-label="Front view of an infant’s chest. Two blue atrial wires run from the right atrium and exit to the patient’s right of the sternum, on the viewer’s left, to the blue A socket. Two purple ventricular wires run from the right ventricle and exit to the patient’s left, on the viewer’s right, to the white V socket.">
+    <rect width="600" height="640" rx="10" fill="#F4F8FB"/><rect y="0" width="300" height="640" rx="10" fill="#DCE8F8"/><rect x="300" width="300" height="640" rx="10" fill="#F0E2F4"/>
+    <path d="M254 78C256 106 246 118 208 126C150 136 98 146 80 190C66 226 76 292 98 338C108 372 104 420 110 474L490 474C496 420 492 372 502 338C524 292 534 226 520 190C502 146 450 136 392 126C354 118 344 106 346 78Z" fill="#F8DCCB" stroke="#C98A72" stroke-width="2.500"/>
+    <path d="M286 138C240 146 190 150 150 158M314 138C360 146 410 150 450 158" fill="none" stroke="#E3B49E" stroke-width="3" stroke-linecap="round"/>
+    <g fill="none" stroke="#EBC4B0" stroke-width="7" stroke-linecap="round"><path d="M284 196C240 186 180 196 140 226M284 238C236 230 176 244 136 276M284 282C238 278 180 294 146 326M316 196C360 186 420 196 460 226M316 238C364 230 424 244 464 276M316 282C362 278 420 294 454 326"/></g>
+    <g>
+      <path d="M262 262L258 170" stroke="#5E86C4" stroke-width="22" stroke-linecap="round"/><path d="M262 330L264 372" stroke="#5E86C4" stroke-width="20" stroke-linecap="round"/>
+      <path d="M296 254C292 206 298 176 326 170C352 166 364 184 364 208" fill="none" stroke="#CF3B4B" stroke-width="24" stroke-linecap="round"/>
+      <path d="M306 164L304 146M326 160L328 142M344 166L350 148" stroke="#CF3B4B" stroke-width="9" stroke-linecap="round"/>
+      <path d="M326 268C330 236 336 220 356 212" fill="none" stroke="#5E86C4" stroke-width="22" stroke-linecap="round"/>
+      <path d="M270 246C312 226 360 236 382 268C408 306 416 348 398 368C376 388 316 380 280 358C250 338 248 270 270 246Z" fill="#E98A94" stroke="#A93747" stroke-width="2.500"/>
+      <path d="M372 256C404 290 420 350 398 368C388 376 372 378 356 377C374 342 372 296 354 244Z" fill="#D96A78"/>
+      <path d="M362 250C378 292 380 336 360 374" fill="none" stroke="#A93747" stroke-width="2.500"/>
+      <path d="M284 244C258 234 232 254 230 290C228 324 244 346 266 346C286 340 292 312 294 288C294 268 292 252 284 244Z" fill="#C9576A" stroke="#8E2C3E" stroke-width="2.500"/>
+    </g>
+    <text x="249" y="272" text-anchor="middle" font-size="14" font-weight="800" ${F} fill="#fff">RA</text><text x="330" y="284" text-anchor="middle" font-size="14" font-weight="800" ${F} fill="#6E1F2C">RV</text><text x="389" y="322" text-anchor="middle" font-size="14" font-weight="800" ${F} fill="#fff">LV</text>
+    <path d="M300 132L300 416" stroke="#8A5A47" stroke-width="3" stroke-dasharray="9 7"/><text x="306" y="414" font-size="13" ${F} fill="#6E4433">sternum</text>
+    <g data-w="A">${pair(A, 'M248 296C214 330 196 380 188 428C184 456 172 478 168 498', 'M264 316C234 350 218 392 212 428C208 456 194 478 190 498', [[248, 296], [264, 316]])}${exit(188, 426)}${exit(212, 426)}${conn(179, 498, A)}<path d="M179 520C179 548 246 540 250 566" fill="none" stroke="${A}" stroke-width="6"/>
+      ${tag(14, 'Patient’s RIGHT', 'Atrial wires · Pair 1', A)}</g>
+    <g data-w="V">${pair(V, 'M326 330C356 366 380 396 388 428C394 456 406 478 410 498', 'M348 316C386 352 406 392 412 428C416 456 428 478 432 498', [[326, 330], [348, 316]])}${exit(388, 426)}${exit(412, 426)}${conn(421, 498, V)}<path d="M421 520C421 548 354 540 350 566" fill="none" stroke="${V}" stroke-width="6"/>
+      ${tag(374, 'Patient’s LEFT', 'Ventricular wires · Pair 2', V)}</g>
+    <rect x="212" y="582" width="176" height="52" rx="10" fill="#CDD2D7" stroke="#4A545E" stroke-width="2"/><text x="300" y="614" text-anchor="middle" font-size="14" font-weight="700" ${F} fill="#1E2A36">Pacemaker</text>
+    <rect x="232" y="566" width="36" height="22" rx="3" fill="#2F6FD6" stroke="#1E2A36" stroke-width="1.500"/><text x="250" y="582" text-anchor="middle" font-size="14" font-weight="800" ${F} fill="#fff">A</text>
+    <rect x="332" y="566" width="36" height="22" rx="3" fill="#fff" stroke="#1E2A36" stroke-width="1.500"/><text x="350" y="582" text-anchor="middle" font-size="14" font-weight="800" ${F} fill="#1E2A36">V</text>
+    <text x="16" y="626" font-size="14" font-weight="700" ${F} fill="#1E2A36">◀ Your left</text><text x="584" y="626" text-anchor="end" font-size="14" font-weight="700" ${F} fill="#1E2A36">Your right ▶</text>
+  </svg>`;
+  return `<figure class="wirefig" id="wireFig" data-focus="both"><div class="row" role="group" aria-label="Show wires" style="margin-bottom:8px"><button class="btn sm" data-wf="A" aria-pressed="false">Right side: atrial</button><button class="btn sm" data-wf="V" aria-pressed="false">Left side: ventricular</button><button class="btn sm" data-wf="both" aria-pressed="true">Both</button></div>${svg}<figcaption>You are facing the patient. <b class="a">Right side: atrial, blue A socket.</b> <b class="v">Left side: ventricular, white V socket.</b> Schematic, not to scale.</figcaption></figure>`;
+}
+function wireFocus(f) {
+  const el = $('wireFig'); if (!el) return; el.dataset.focus = f;
+  el.querySelectorAll('[data-wf]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.wf === f)));
+}
+
 function setupWidget(cfg) {
   // cfg.kind: 'bipolar' (A and V pairs) or 'rap' (single atrial wire + skin ground). cfg.mode: 'teach' | 'quiet'
   APP.setup = { cfg, done: false, attempts: 0, firstTry: null, polarityOk: null, tug: false, errors: [] };
   const card = $('setupCard'); card.hidden = false;
   const chest = cfg.mode === 'teach' && cfg.kind === 'bipolar'
-    ? `<figure class="wireimg"><img src="img/epicardial-wire-placement.webp" width="1458" height="1125" alt="Epicardial pacing lead placement: atrial wires attach to the right atrium and exit to the patient’s right of the sternum; ventricular wires attach to the ventricle and exit to the patient’s left. Pacing cables connect each pair to a dual-chamber pulse generator."><figcaption>Facing the patient, their right is on your left. <b>Pair 1</b> exits on the patient’s right; <b>Pair 2</b> on the patient’s left.</figcaption></figure>`
+    ? wireFigure()
     : chestSVG(cfg);
   const sel = (id, opts) => `<select id="${id}"><option value="">Choose…</option>${opts.map(o => `<option value="${o[0]}">${o[1]}</option>`).join('')}</select>`;
   let form;
@@ -1934,6 +2042,7 @@ function setupWidget(cfg) {
     form = `<div class="setup-grid"><fieldset><legend>Wires</legend><label>Pair 1 chamber ${sel('su_ch1', [['A', 'Atrial'], ['V', 'Ventricular']])}</label><label>Pacing wire to ${sel('su_po1', [['-', '− terminal'], ['+', '+ terminal']])}</label><label>Skin ground to ${sel('su_gr', [['-', '− terminal'], ['+', '+ terminal']])}</label></fieldset><fieldset><legend>Cable</legend><label>Cable to socket ${sel('su_so1', [['A', 'A (blue)'], ['V', 'V (white)']])}</label></fieldset></div>`;
   }
   card.innerHTML = `<h2>Identify and connect the pacing wires</h2>${chest}${form}<div class="row" style="margin-top:10px"><button class="btn primary sm" id="su_go">Connect</button><button class="btn sm" id="su_tug" disabled>Tug test connections</button></div><div id="su_msg"></div>`;
+  card.querySelectorAll('[data-wf]').forEach(b => b.addEventListener('click', () => wireFocus(b.dataset.wf)));
   $('su_go').addEventListener('click', () => {
     const v = id => { const el = $(id); return el ? el.value : ''; };
     const st = APP.setup; st.attempts++;
@@ -2019,7 +2128,7 @@ function wrapStandalone(title, body) { return `<!DOCTYPE html><html lang="en"><h
 /* ---------- toolbar ---------- */
 const toggle = (id, key, after) => $(id).addEventListener('click', () => { if ($(id).disabled) return; APP[key] = !APP[key]; $(id).setAttribute('aria-pressed', String(APP[key])); after && after(); });
 toggle('tbAEG', 'showAEG'); toggle('tbART', 'showART');
-toggle('tbEvents', 'showEvents', () => { $('legend').hidden = !APP.showEvents; S.logAction('showEvents', { on: APP.showEvents }); });
+toggle('tbEvents', 'showEvents', () => { $('legend').hidden = !APP.showEvents; $('tbEvents').textContent = APP.showEvents ? 'Hide electrical events' : 'Show electrical events'; S.logAction('showEvents', { on: APP.showEvents }); });
 toggle('tbExpl', 'showExpl', () => { renderExplanation(); S.logAction('showExplanation', { on: APP.showExpl }); });
 toggle('tbSim', 'simPaused', () => { $('tbSim').textContent = APP.simPaused ? 'Resume simulation' : 'Pause simulation'; });
 toggle('tbFreeze', 'freeze', () => { APP.freezeT = S.t; APP.calip = { x1: null, x2: null }; $('ecg').classList.toggle('calip', APP.freeze); $('tbFreeze').textContent = APP.freeze ? 'Unfreeze (drag to measure)' : 'Freeze screen'; if (APP.freeze) S.logAction('freeze', {}); });
@@ -2131,8 +2240,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawers
 
 /* ---------- reference ---------- */
 function buildReference() {
-  const M = '<span class="src m">5392 guide</span>', G = '<span class="src g">PCICS/SPCN guideline</span>', K = '<span class="src l">TCPCHD teaching / local</span>', Sm = '<span class="src s">Simulation</span>';
-  $('refBody').innerHTML = `<p class="muted small">Tags show the source: ${M} ${G} ${K} ${Sm}</p>
+  const M = '<span class="src m">5392 guide</span>', G = '<span class="src g">PCICS/SPCN guideline</span>', K = '<span class="src l">TCPCHD teaching / local</span>', Sm = '<span class="src s">Simulation</span>', P = '<span class="src g">Pediatric literature</span>', Ad = '<span class="src s">Adult source</span>';
+  $('refBody').innerHTML = `<p class="muted small">Tags show the source: ${M} ${G} ${K} ${P} ${Ad} ${Sm}</p>
   <h3>The daily check: three questions, in order</h3><ol><li>${K} What is the underlying rate and rhythm?</li><li>${K} What is the capture threshold? A paced rhythm must be present and the patient stable. Set output at least 2× threshold.</li><li>${K} Only if stable enough: what is the sensing threshold? The patient must have an underlying rhythm and tolerate a brief period without pacing. Set sensitivity to half the threshold.</li></ol>
   <h3>Wires</h3><p>${G}${K} Epicardial wires exiting to the right of the sternum are atrial; left of the sternum are ventricular (may be reversed with dextrocardia). Follow each wire from patient to pacemaker. ${K} You need two wires to complete the circuit; with one wire, a skin ground wire goes to (+) and the pacing wire to (−). ${M} The A socket is blue and the V socket white; match (+) and (−); the cable clicks when fully inserted; pull gently to confirm.</p>
   <h3>Modes</h3><p>${G} Letter 1 = chamber paced, letter 2 = chamber sensed, letter 3 = response (I inhibit, D dual, O none). AAI: atrial pacing that inhibits when a P wave is sensed (needs intact AV conduction). VVI: ventricular backup. DDD: senses and paces both chambers and tracks P waves with ventricular pacing after the AV interval (postoperative complete heart block). AOO/VOO/DOO: asynchronous, no sensing: risk of competition and R-on-T. ${M} DDD ↔ DDI with A Tracking; mode change sets parameters that did not apply before to nominal.</p>
@@ -2140,9 +2249,10 @@ function buildReference() {
   <h3>Sensing threshold</h3><p>${K}${G}${M} Rate 10 below intrinsic. Output to the lowest non-zero setting (5392 guide: 0.1 mA) so a missed beat cannot trigger a competitive pulse. Raise the mV number (dial counterclockwise) until the SENSE light stops flashing; lower it (clockwise) until SENSE flashes with every complex and PACE stops: that value is the sensing threshold. Set to half or less (example: senses at 6 mV, set 3 mV). Restore output and rate. Typical defaults: A 0.5 mV, V 2.0 mV.</p>
   <p><b>The fence.</b> ${K} Sensitivity is a fence the pacemaker looks over. For the V channel, you want to see the trees (QRS) but not the bushes (P and T waves). Lower fence = more sensitive. Undersensing = fence too high = overpacing; fix by lowering the number. Oversensing = fence too low, sees bushes and grass = underpacing; fix by raising the number.</p>
   <h3>Rapid atrial pacing</h3><p>${M} For atrial use only: verify atrial wires on the atrial channel. Defibrillator immediately available. Highlight Rapid Atrial Pacing, press ENTER (RAP screen opens at 250 ppm; range 80–800), set the rate, press and HOLD ENTER to deliver AOO at the current A output; release to stop (or 2 minutes); previous settings resume within 3 s. RAP may cause tachycardia, acceleration, or fibrillation. ${K} Competency form: 20 mA, rate 20–30% faster than the intrinsic atrial rate, up to 10 seconds, then abruptly stop. ${G} Re-entrant rhythms (flutter, SVT) may terminate; automatic rhythms such as JET are only transiently suppressed.</p>
+  <h3>When do the wires come out?</h3><ul><li>${P} Congenital heart surgery: high-grade AV block follows about 3% of operations; when it is transient, 94% has resolved by postoperative day 10 (Romer 2019).</li><li>${P} Permanent pacemaker is indicated for advanced second or third-degree AV block that persists at least 7–10 days after surgery (PACES 2021, Class I).</li><li>${P} Late AV block can return after a transient block (PACES 2021), so tell families about syncope and follow-up.</li><li>${P} After removal, watch for tamponade: tachycardia, tachypnea, pallor, cool mottled extremities. Hypotension is a late sign.</li><li>${Ad} Adult figures differ: wires usually out day 3–4 and at least 5 days of observation before a permanent pacemaker (ESC 2021, as summarized by CTS Bites).</li><li>${K} Timing, coagulation limits and who removes wires: follow your unit’s policy.</li></ul>
   <h3>Troubleshooting</h3><ul><li>${G} Failure to capture: spike without P/QRS. Raise output, check threshold, consider wire problems.</li><li>${G} Undersensing: too much pacing, spikes ignore native beats. Lower the mV number.</li><li>${G} Oversensing: missing pacing, pauses. Raise the mV number, look for noise or loose connections.</li><li>${G} Failure to pace: device off, battery, open circuit. ${K} Not working? Check connections; try switching the poles.</li><li>${K} Can’t see P waves? Record an atrial ECG from the atrial wires.</li></ul>
   <h3>Simulation simplifications</h3><ul><li>${Sm} Automatic AV interval, upper rate and PVARP use approximate formulas.</li><li>${Sm} Nominal values: rate 80, outputs 10 mA, A 0.5 mV, V 2.0 mV. DOO uses A 20 / V 25 mA at the current rate.</li><li>${Sm} Reversed wire polarity raises the threshold by 60%.</li><li>${Sm} Fixed refractory periods; no crosstalk, safety pacing, PMT or retrograde conduction. No ventricular pacing during RAP (AOO).</li><li>${Sm} RAP is “adequate” after 6+ captured beats at ≥ 1.08× the flutter rate; outcome set by the instructor. Arterial pressure is illustrative.</li></ul>
-  <p class="muted small">Sources: Medtronic 5392 Reference Guide (2024); PCICS/SPCN Care of the Patient with Temporary Pacemaker (2016); TCPCHD Temporary Pacing Basics presentation and APP competency forms.</p>`;
+  <p class="muted small">Sources: Medtronic 5392 Reference Guide (2024); PCICS/SPCN Care of the Patient with Temporary Pacemaker (2016); TCPCHD Temporary Pacing Basics presentation and APP competency forms; <a href="https://doi.org/10.1016/j.jtcvs.2018.09.142" target="_blank" rel="noopener">Romer et al., J Thorac Cardiovasc Surg 2019</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8577082" target="_blank" rel="noopener">PACES consensus on pediatric CIEDs, 2021</a>; <a href="https://www.clinicalguidelines.scot.nhs.uk/ggc-paediatric-guidelines/ggc-paediatric-guidelines/cardiac/temporary-epicardial-pacing-wire-removal-for-patients-on-ward-1e-rhc/" target="_blank" rel="noopener">NHS Greater Glasgow and Clyde pediatric wire removal guideline</a>; <a href="https://www.instagram.com/p/DfxK7KikvNJ/" target="_blank" rel="noopener">CTS Bites, “Epicardial Pacing after Cardiac Surgery”</a> (adult summary; text and figures here are our own).</p>`;
 }
 
 /* ---------- tool navigation ---------- */
@@ -2168,7 +2278,7 @@ function frame(now) {
 }
 function start() { buildKbd(); buildReference(); buildNav(); renderBedside(); sizeMonitor(); requestAnimationFrame(frame); }
 
-window.CORE = { S, APP, $, esc, fmtOut, fmtSens, mmss, store, toast, nearestIdx, loadPatient, setMonitor, markAdjust, highlight, setupWidget, hideSetup, saveFile, openReport, wrapStandalone, buildInstructor, refreshInstructor, openDrawer, closeDrawers, patientDependent, setVisibility, renderBedside, settingsLine, hooks, start, lowerItems, A_SENS, V_SENS, A_OUT, V_OUT, MODES, AGE, clamp, bedsideAction };
+window.CORE = { S, APP, $, esc, fmtOut, fmtSens, mmss, store, toast, nearestIdx, loadPatient, setMonitor, markAdjust, highlight, setupWidget, hideSetup, wireFocus, saveFile, openReport, wrapStandalone, buildInstructor, refreshInstructor, openDrawer, closeDrawers, patientDependent, setVisibility, renderBedside, settingsLine, hooks, start, lowerItems, A_SENS, V_SENS, A_OUT, V_OUT, MODES, AGE, clamp, bedsideAction };
 })();
 
 </script>
@@ -2178,7 +2288,7 @@ window.CORE = { S, APP, $, esc, fmtOut, fmtSens, mmss, store, toast, nearestIdx,
 const C = window.CORE, S = C.S, $ = C.$, esc = C.esc;
 const { H } = PPL_CASES;
 const MAN = { avi: true, url: true, pvarp: true };
-const T = { li: 0, si: 0, done: false, enterT: 0, logIdx: 0, mem: {}, progress: C.store.get('ppl.teach.progress', {}), answered: null };
+const T = { li: 0, si: 0, done: false, enterT: 0, logIdx: 0, mem: {}, progress: C.store.get('ppl.teach.progress', {}), answered: null, min: C.store.get('ppl.teach.min', false), list: false, marked: null };
 
 /* helpers scoped to the current step */
 const since = f => S.log.slice(T.logIdx).some(f);
@@ -2186,6 +2296,12 @@ const histSince = f => S.hist.filter(e => e.t >= T.enterT && f(e));
 const recent = (ms, f) => S.ev.filter(e => e.t >= S.t - ms && f(e));
 const capStreakSince = type => { let cur = 0; histSince(e => e.type === type).forEach(e => { cur = e.captured ? cur + 1 : 0; }); return cur; };
 const intrRate = () => S.p.rhythm === 'junctional' ? S.p.junctionalRate : S.p.atrialRate;
+
+// Small teaching figures used inside steps.
+const FIG = {
+  ront: `<figure class="fig"><svg viewBox="0 0 520 130" role="img" aria-label="Two normal beats, then a pacing spike on a T wave, followed by a chaotic ventricular rhythm."><rect width="520" height="130" rx="8" fill="#03090F"/><path d="M10 80h28q6-10 12 0h10l4 6 6-52 6 60 5-14h14q14-26 28 0h36q6-10 12 0h10l4 6 6-52 6 60 5-14h14q8-14 14-15" fill="none" stroke="#5CF2B4" stroke-width="2.2"/><path d="M230 65C240 60 246 110 258 104S272 30 288 38s12 72 28 62 10-66 28-60 12 70 26 60 12-74 30-64 10 66 24 58 14-56 26-50 10 44 22 40" fill="none" stroke="#5CF2B4" stroke-width="2.2"/><path d="M230 22v66" stroke="#fff" stroke-width="2.4"/><rect x="214" y="14" width="32" height="82" fill="none" stroke="#FF3B30" stroke-width="3"/><g font-family="Atkinson Hyperlegible Next, Arial, sans-serif" font-size="13" font-weight="700" fill="#DCE6EE"><text x="14" y="120">Own rhythm</text><text x="230" y="120" text-anchor="middle">Spike on T</text><text x="506" y="120" text-anchor="end">VT or VF</text></g></svg></figure>`,
+  kick: `<figure class="fig"><svg viewBox="0 0 520 112" role="img" aria-label="Ventricular filling: passive filling is most of it; the atrial kick adds about 20 to 30 percent. AAI and DDD keep the kick, VVI loses it."><g font-family="Atkinson Hyperlegible Next, Arial, sans-serif" font-weight="700" font-size="14"><text x="0" y="24" fill="currentColor">AAI, DDD</text><text x="0" y="78" fill="currentColor">VVI</text><rect x="86" y="4" width="320" height="32" fill="#5E7F9B"/><rect x="406" y="4" width="108" height="32" fill="#0E6B66"/><text x="246" y="25" text-anchor="middle" fill="#fff">Passive filling</text><text x="460" y="25" text-anchor="middle" fill="#fff">Atrial kick</text><rect x="86" y="58" width="320" height="32" fill="#5E7F9B"/><rect x="407.500" y="59.500" width="105" height="29" fill="none" stroke="currentColor" stroke-width="1.500" stroke-dasharray="5 4"/><text x="246" y="79" text-anchor="middle" fill="#fff">Passive filling</text><text x="460" y="79" text-anchor="middle" fill="currentColor">Lost</text></g></svg><figcaption>Schematic. Infants have stiffer ventricles, so losing the kick can matter more.</figcaption></figure>`
+};
 
 const LESSONS = [
 {
@@ -2195,13 +2311,15 @@ const LESSONS = [
   device: { mode: 'DDD', rate: 80 },
   steps: [
     { hl: ['lcdU'], text: 'The <b>upper screen</b> always shows the three settings you can reach directly: <b>RATE</b> (ppm), <b>A OUTPUT</b> and <b>V OUTPUT</b> (mA). The fan scales show where each value sits in its range (rate 30–200, A 0–20 mA, V 0–25 mA). The bottom line shows the mode, battery and lock indicator.' },
-    { hl: ['lcdU'], text: 'Across the top are the <b>PACE</b> (green) and <b>SENSE</b> (blue) lights for each chamber. Right now this baby’s own rhythm (about 130) is faster than the rate of 80, so you should see only the blue SENSE lights. <b>PACE means a pulse was delivered. It never proves capture: only the ECG can. SENSE means electrical activity was detected, not that the heart contracted.</b>' },
-    { hl: ['knRate'], do: 'Turn the RATE dial (drag around it, scroll, or use arrow keys) to 100 ppm.', check: () => S.d.rate === 100, ok: 'The rate is a lower rate: the pacemaker only paces if the heart is slower than this.' },
-    { hl: ['knA'], do: 'Turn A OUTPUT to 5.0 mA.', check: () => S.d.aOut === 5, ok: 'Output is the energy of each pulse. Too little and the pulse will not capture.' },
-    { hl: ['lcdL', 'kUp', 'kDown', 'knDial'], do: 'On the lower screen, use ▲ ▼ to highlight V Sensitivity, then turn the menu parameter dial to set 3.0 mV.', check: () => S.d.vSens === 3, ok: 'Notice the direction: turning the dial clockwise makes the pacemaker more sensitive (a smaller mV number).' },
-    { hl: ['kLock'], do: 'Press the lock key. Then try turning the RATE dial.', check: () => S.d.locked, ok: 'Locked: the dials, lower screen and Pause stop working, but pacing continues. The 5392 also locks itself 60 s after the last change. The DOO key never locks.' },
-    { hl: ['kLock'], do: 'Unlock the pacemaker.', check: () => !S.d.locked },
-    { hl: ['kPause', 'kDOO', 'kOnOff'], text: '<b>Pause</b> (hold) suspends pacing and sensing for up to 10 s. <b>DOO</b> starts high-output asynchronous pacing in both chambers for emergencies; ENTER returns to demand pacing. <b>On/off</b> needs ENTER to confirm turning off. When turned on, the 5392 starts in DDD at nominal settings.' }
+    { hl: ['ledRow'], text: 'Across the top are the <b>PACE</b> (green) and <b>SENSE</b> (blue) lights for each chamber. Right now this baby’s own rhythm (about 130) is faster than the rate of 80, so you should see only the blue SENSE lights. <b>PACE means a pulse was delivered. It never proves capture: only the ECG can. SENSE means electrical activity was detected, not that the heart contracted.</b>' },
+    { red: ['rowR'], see: 'the programmed rate now reads 100 ppm', hl: ['knRate'], do: 'Turn the RATE dial (drag around it, scroll, or use arrow keys) to 100 ppm.', check: () => S.d.rate === 100, ok: 'The rate is a lower rate: the pacemaker only paces if the heart is slower than this.' },
+    { red: ['rowA'], see: 'A OUTPUT now reads 5.0 mA', hl: ['knA'], do: 'Turn A OUTPUT to 5.0 mA.', check: () => S.d.aOut === 5, ok: 'Output is the energy of each pulse. Too little and the pulse will not capture.' },
+    { red: ['lcdL'], see: 'V Sensitivity now reads 3.0 mV', hl: ['lcdL', 'kUp', 'kDown', 'knDial'], do: 'On the lower screen, use ▲ ▼ to highlight V Sensitivity, then turn the menu parameter dial to set 3.0 mV.', check: () => S.d.vSens === 3, ok: 'Notice the direction: turning the dial clockwise makes the pacemaker more sensitive (a smaller mV number).' },
+    { red: ['stLock', 'kLock'], see: 'the lock symbol on the upper screen', hl: ['kLock'], do: 'Press the lock key. Then try turning the RATE dial.', check: () => S.d.locked, ok: 'Locked: the dials, lower screen and Pause stop working, but pacing continues. The 5392 also locks itself 60 s after the last change. The DOO key never locks.' },
+    { red: ['lcdL'], see: 'the lower menu is back, so settings can be changed', hl: ['kLock'], do: 'Unlock the pacemaker.', check: () => !S.d.locked },
+    { hl: ['kPause'], text: 'The <b>PAUSE</b> key is boxed in red. Press and <b>hold</b> it to suspend pacing and sensing for up to 10 s, so you can see what the heart does on its own. Release it and pacing resumes. It stops support abruptly: do not use it in a patient who may be pacing-dependent.' },
+    { hl: ['kDOO'], text: `The <b>DOO</b> key is boxed in red. It is for emergencies: high-output, asynchronous pacing in both chambers, even when the pacemaker is locked. ENTER returns to demand pacing.<br><br>Asynchronous means the pacemaker <b>ignores the patient’s own beats</b>. If they have a rhythm of their own, a spike can land on a T wave and start VT or VF (R-on-T).${FIG.ront}` },
+    { hl: ['kOnOff'], text: 'The <b>on/off</b> key is boxed in red. Turning off needs ENTER to confirm. When turned on, the 5392 starts in DDD at nominal settings, so re-enter the prescribed settings.' }
   ]
 },
 {
@@ -2210,9 +2328,12 @@ const LESSONS = [
   patient: { age: 'infant', rhythm: 'sinus', atrialRate: 120, av: 'intact', pr: 110, escape: 'junctional', escapeRate: 60, aThr: 1.2, vThr: 1.5, aAmp: 3, vAmp: 8, aConn: 'off', vConn: 'off' },
   device: { mode: 'DDD', rate: 80 }, setup: 'bipolar',
   steps: [
-    { hl: ['setupCard'], text: 'Epicardial wires are placed in the OR. <b>Wires exiting to the patient’s RIGHT of the sternum are atrial; wires to the LEFT are ventricular.</b> Look at the diagram from the foot of the bed: the patient’s right is on your left. It takes two wires to complete a circuit. The <b>(−) terminal is the pacing pole</b>.' },
-    { hl: ['setupCard', 'su_go'], do: 'In the “Identify and connect the pacing wires” card (beside this lesson), set Pair 1 and Pair 2: the chamber, the cable socket (A is blue, V is white) and which terminal the marked (−) wire goes to. Then press Connect.', check: () => C.APP.setup && C.APP.setup.done },
-    { hl: ['su_tug'], do: 'In the same card, press “Tug test connections” to confirm each cable is fully seated.', check: () => C.APP.setup && C.APP.setup.tug, ok: 'The 5392 cable clicks when fully inserted; a gentle pull confirms it.' },
+    { wf: 'both', hl: ['wireFig'], text: '<b>Why are the wires there?</b> The AV node and bundle of His lie next to many congenital repairs (VSD, AV canal, subaortic). High-grade AV block follows about 3% of congenital heart operations, and most of it is temporary. Epicardial wires are placed before the chest is closed as a safety net while conduction recovers.' },
+    { wf: 'A', hl: ['wireFig'], text: '<b>Right side = atrial (blue).</b> These wires are sewn to the right atrium and exit to the <b>patient’s RIGHT</b> of the sternum. You are facing the patient, so their right is on <b>your left</b>. They go to the blue <b>A</b> socket.' },
+    { wf: 'V', hl: ['wireFig'], text: '<b>Left side = ventricular (purple).</b> These wires are sewn to the ventricle and exit to the <b>patient’s LEFT</b> of the sternum, which is on <b>your right</b>. They go to the white <b>V</b> socket.' },
+    { wf: 'both', hl: ['wireFig'], text: 'It takes <b>two wires to complete a circuit</b>, so each chamber has a pair. The <b>(−) terminal is the pacing pole</b>. The right and left rule is the usual convention: it may be reversed with dextrocardia, so trace every wire and check the operative note.' },
+    { wf: 'both', red: ['wireFig'], see: 'Pair 1 is atrial, on the patient’s right; Pair 2 is ventricular, on the patient’s left', hl: ['setupCard', 'su_go'], do: 'In the “Identify and connect the pacing wires” card (beside this lesson), set Pair 1 and Pair 2: the chamber, the cable socket (A is blue, V is white) and which terminal the marked (−) wire goes to. Then press Connect.', check: () => C.APP.setup && C.APP.setup.done },
+    { red: ['su_msg'], see: 'both connections are secure', hl: ['su_tug'], do: 'In the same card, press “Tug test connections” to confirm each cable is fully seated.', check: () => C.APP.setup && C.APP.setup.tug, ok: 'The 5392 cable clicks when fully inserted; a gentle pull confirms it.' },
     { text: 'Troubleshooting from your slides: if pacing wires aren’t working, check every connection and try switching the poles. If you can’t see P waves, record an atrial ECG from the atrial wires. Turn on the Atrial ECG trace under the monitor to see one.' }
   ]
 },
@@ -2222,14 +2343,16 @@ const LESSONS = [
   patient: { age: 'infant', rhythm: 'sinus', atrialRate: 140, av: 'absent', escape: 'junctional', escapeRate: 55, aThr: 1, vThr: 1.5, aAmp: 2.5, vAmp: 9 },
   device: { mode: 'AAI', rate: 120, aOut: 5 },
   steps: [
-    { text: 'The three letters: <b>1</b> = chamber paced, <b>2</b> = chamber sensed, <b>3</b> = response to sensing (I = inhibit, D = dual, O = none). <b>AAI</b> = sick sinus, Fontan. <b>AOO</b> = atrial overdrive (JET). <b>VVI</b> = ventricular backup. <b>DDD</b> = A-sense then V-pace: known complete heart block.',
+    { red: ['stMode'], see: 'the programmed mode on the upper screen', text: 'The three letters: <b>1</b> = chamber paced, <b>2</b> = chamber sensed, <b>3</b> = response to sensing (I = inhibit, D = dual, O = none). <b>AAI</b> = sick sinus, Fontan. <b>AOO</b> = atrial overdrive (JET). <b>VVI</b> = ventricular backup. <b>DDD</b> = A-sense then V-pace: known complete heart block.',
       q: { type: 'mc', prompt: '“AAI 80” means:', options: ['Senses the atrium and paces the atrium only if the atrial rate falls below 80', 'Paces the atrium at 80 no matter what', 'Paces the ventricle if the atrium is slower than 80', 'Paces both chambers at 80'], answer: 0, explain: 'AAI paces and senses the atrium and inhibits when it senses an intrinsic P wave.' } },
-    { hl: ['tbEvents'], do: 'This infant has postoperative complete heart block and is in AAI. Turn on “Show electrical events” under the monitor.', check: () => C.APP.showEvents, ok: 'P waves (P) march along on their own; the ventricle escapes slowly (JE). The pacemaker is only watching the atrium.' },
-    { q: { type: 'mc', prompt: 'Why can’t AAI help this patient?', options: ['Atrial impulses do not conduct to the ventricles, so pacing the atrium cannot raise the ventricular rate', 'The output is too low', 'AAI cannot sense P waves', 'The rate is too high'], answer: 0, explain: 'In complete heart block nothing from the atrium reaches the ventricle. Ventricular pacing is required.' } },
-    { hl: ['lcdL', 'kUp', 'kDown', 'kEnter'], do: 'Change to DDD: highlight Mode Selection and press ENTER, highlight DDD, press ENTER.', check: () => S.d.mode === 'DDD' && H.trackedStreak(S) >= 4, ok: 'AS–VP: each sensed P wave is followed by a ventricular pacing spike after the A-V interval. AV synchrony is restored at the sinus rate.' },
+    { look: { ev: e => e.type === 'V' && e.kind === 'escapeJ', span: [40, 230] }, red: ['tbEvents'], see: 'slow escape beats (JE) that are unrelated to the P waves', hl: ['tbEvents'], do: 'This infant has postoperative complete heart block and is in AAI. Turn on “Show electrical events” at the top of the patient monitor.', check: () => C.APP.showEvents, ok: 'P waves (P) march along on their own; the ventricle escapes slowly (JE). The pacemaker is only watching the atrium.' },
+    { look: { ev: e => e.type === 'A' && e.kind === 'sinus' }, red: [], see: 'P waves that no QRS answers', q: { type: 'mc', prompt: 'Why can’t AAI help this patient?', options: ['Atrial impulses do not conduct to the ventricles, so pacing the atrium cannot raise the ventricular rate', 'The output is too low', 'AAI cannot sense P waves', 'The rate is too high'], answer: 0, explain: 'In complete heart block nothing from the atrium reaches the ventricle. Ventricular pacing is required.' } },
+    { look: { ev: e => e.type === 'VP' && e.captured, span: [150, 230] }, red: ['stMode'], see: 'P wave, then a ventricular spike with a wide paced QRS', hl: ['lcdL', 'kUp', 'kDown', 'kEnter'], do: 'Change to DDD: highlight Mode Selection and press ENTER, highlight DDD, press ENTER.', check: () => S.d.mode === 'DDD' && H.trackedStreak(S) >= 4, ok: 'AS–VP: each sensed P wave is followed by a ventricular pacing spike after the A-V interval. AV synchrony is restored at the sinus rate.' },
+    { text: `<b>Match the mode to the rhythm.</b><table class="modes"><tr><th>Rhythm problem</th><th>Usual mode</th><th>Why</th></tr><tr><td>Sinus bradycardia, AV node conducting</td><td>AAI</td><td>Keeps the atrial kick and a narrow QRS</td></tr><tr><td>AV block</td><td>DDD</td><td>Tracks the P wave, then paces the ventricle</td></tr><tr><td>Slow atrial fibrillation</td><td>VVI</td><td>A fibrillating atrium cannot be paced or usefully tracked</td></tr><tr><td>Asystole or extreme bradycardia</td><td>DDD (or DOO key)</td><td>High output now; choose a rate for the child’s age</td></tr></table>` },
     { text: 'Your DDD starting point for children (slide 26): lower rate 80, upper rate 180, A-V interval 80–120 ms, PVARP 200 ms, A sensitivity 0.5 mV, V sensitivity 2.0 mV. Then check thresholds and sensing for each chamber.' },
-    { hl: ['lcdL', 'kUp', 'kDown', 'kEnter', 'tbART'], do: 'Now select VVI (lower screen: highlight Mode Selection, ENTER, highlight VVI, ENTER) and watch the arterial line for about 6 seconds.', check: () => { const l = S.log.filter(x => x.action === 'mode').pop(); return S.d.mode === 'VVI' && l && S.t - l.t > 6000; }, ok: 'VVI supports ventricular rate but loses AV synchrony: the atrial “kick” is gone and pressure falls.' },
-    { hl: ['lcdL', 'kUp', 'kDown', 'kEnter'], do: 'Return to DDD the same way (Mode Selection → DDD → ENTER).', check: () => S.d.mode === 'DDD' }
+    { look: { lane: 'art' }, red: ['vitABP'], see: 'the arterial line without the atrial kick', hl: ['lcdL', 'kUp', 'kDown', 'kEnter', 'tbART'], do: 'Now select VVI (lower screen: highlight Mode Selection, ENTER, highlight VVI, ENTER) and watch the arterial line for about 6 seconds.', check: () => { const l = S.log.filter(x => x.action === 'mode').pop(); return S.d.mode === 'VVI' && l && S.t - l.t > 6000; }, ok: 'VVI supports ventricular rate but loses AV synchrony: the atrial “kick” is gone and pressure falls.' },
+    { look: { lane: 'art' }, hl: ['vitABP'], red: ['vitABP'], text: `<b>Why the pressure changed: the atrial kick.</b> Atrial contraction tops up the ventricle just before it squeezes, adding roughly 20–30% of its filling in adults. AAI and DDD keep the kick. VVI loses it.${FIG.kick}` },
+    { look: { lane: 'art' }, red: ['stMode'], see: 'pressure recovers once atrium and ventricle work in sequence', hl: ['lcdL', 'kUp', 'kDown', 'kEnter'], do: 'Return to DDD the same way (Mode Selection → DDD → ENTER).', check: () => S.d.mode === 'DDD' }
   ]
 },
 {
@@ -2238,12 +2361,12 @@ const LESSONS = [
   patient: { age: 'infant', rhythm: 'sinus', atrialRate: 112, av: 'intact', pr: 115, escape: 'junctional', escapeRate: 60, aThr: 1.2, vThr: 1.8, aAmp: 2.6, vAmp: 8 },
   device: { mode: 'AAI', rate: 140, aOut: 4 },
   steps: [
-    { text: '<b>Every day, three questions, in this order:</b><br>1. What is the underlying rate and rhythm?<br>2. What is the capture threshold? (set ×2)<br>3. Only if stable enough: what is the sensing threshold? (set ÷2)<br><br>This infant is AAI paced at 140. What is underneath?' },
-    { hl: ['knRate'], do: 'Lower the RATE gradually, a few ppm at a time, while watching the ECG and arterial line, until A SENSE flashes and the patient’s own P waves lead.', check: () => S.d.rate < 108 && histSince(e => e.type === 'MK' && e.code === 'AS').length >= 3, ok: 'Gradual reduction lets you stop at the first sign the patient is not tolerating it.' },
-    { hl: ['tbFreeze'], q: { type: 'mc', prompt: 'Press Freeze screen (under the monitor) and drag the calipers across one P–P interval. What is the intrinsic atrial rate?', options: ['About 112 bpm', 'About 140 bpm', 'About 60 bpm', 'About 75 bpm'], answer: 0, explain: 'About 112: rate = 60,000 ÷ the P–P interval in ms (about 535 ms). 140 is the pacemaker’s programmed rate, not the patient’s own rhythm, and 60 is the junctional escape rate.' } },
-    { q: { type: 'mc', prompt: 'What is the underlying rhythm?', options: ['Sinus rhythm with intact AV conduction', 'Junctional rhythm', 'Complete heart block', 'Atrial flutter'], answer: 0, explain: 'Every P wave is followed by a QRS with a constant PR interval.' } },
+    { text: '<b>Every day, three questions, in this order:</b><br>1. What is the underlying rate and rhythm?<br>2. What is the capture threshold? (set ×2)<br>3. Only if stable enough: what is the sensing threshold? (set ÷2)<br><br>This infant is AAI paced at 140. What is underneath? You will lower only the rate and leave the outputs alone, so pacing still captures if you need it.' },
+    { look: { ev: e => e.type === 'A' && e.kind === 'sinus' }, red: ['ledRow'], see: 'the patient’s own P waves, with A SENSE flashing', hl: ['knRate'], do: 'Lower the RATE gradually, a few ppm at a time, while watching the ECG and arterial line, until A SENSE flashes and the patient’s own P waves lead.', check: () => S.d.rate < 108 && histSince(e => e.type === 'MK' && e.code === 'AS').length >= 3, ok: 'Gradual reduction lets you stop at the first sign the patient is not tolerating it.' },
+    { look: { ev: e => e.type === 'A' && e.kind === 'sinus' }, red: [], see: 'measure from one P wave to the next', hl: ['tbFreeze'], q: { type: 'mc', prompt: 'Press Freeze screen (under the monitor) and drag the calipers across one P–P interval. What is the intrinsic atrial rate?', options: ['About 112 bpm', 'About 140 bpm', 'About 60 bpm', 'About 75 bpm'], answer: 0, explain: 'About 112: rate = 60,000 ÷ the P–P interval in ms (about 535 ms). 140 is the pacemaker’s programmed rate, not the patient’s own rhythm, and 60 is the junctional escape rate.' } },
+    { look: { ev: e => e.type === 'V' && e.kind === 'conducted', span: [170, 110] }, red: [], see: 'each P wave followed by a QRS', q: { type: 'mc', prompt: 'What is the underlying rhythm?', options: ['Sinus rhythm with intact AV conduction', 'Junctional rhythm', 'Complete heart block', 'Atrial flutter'], answer: 0, explain: 'Every P wave is followed by a QRS with a constant PR interval.' } },
     { hl: ['kPause'], text: 'The 5392 also lets you <b>hold Pause</b> to suspend pacing and sensing for up to 10 s. That is abrupt: in a patient who may be pacing-dependent, use gradual rate reduction instead and be ready to resume pacing immediately.' },
-    { hl: ['knRate'], do: 'Return the rate to 140 ppm.', check: () => S.d.rate >= 138 && S.d.mode === 'AAI' }
+    { red: ['rowR'], see: 'the prescribed rate is restored', hl: ['knRate'], do: 'Return the rate to 140 ppm.', check: () => S.d.rate >= 138 && S.d.mode === 'AAI' }
   ]
 },
 {
@@ -2252,13 +2375,13 @@ const LESSONS = [
   patient: { age: 'child', rhythm: 'sinus', atrialRate: 95, av: 'intact', pr: 140, maxCond: 200, escape: 'junctional', escapeRate: 45, aThr: 2.2, vThr: 1.8, aAmp: 2.5, vAmp: 8 },
   device: { mode: 'AAI', rate: 90, aOut: 10 },
   steps: [
-    { text: '<b>Capture threshold</b> = the minimum output that depolarizes the myocardium. Evidence of capture is a pacing spike followed by a P wave (atrium) or QRS (ventricle). A paced rhythm must be present and the patient stable.' },
-    { hl: ['knRate'], do: 'Set the rate about 10 above the intrinsic rate (at least 105 ppm) so the atrium is paced.', check: () => S.d.rate >= 105 && capStreakSince('AP') >= 3, ok: 'Every spike is followed by a P wave: 1:1 capture at a high output.' },
-    { hl: ['knA', 'tbEvents'], do: 'Decrease A OUTPUT one click at a time, watching the monitor, until a spike is NOT followed by a P wave.', check: () => histSince(e => e.type === 'AP' && e.reason === 'threshold').length > 0, ok: 'Loss of capture: the PACE light still flashed, but no P wave followed the spike.' },
-    { hl: ['knA'], do: 'Increase A OUTPUT until every spike captures again (1:1).', check: () => capStreakSince('AP') >= 4 },
-    { q: { type: 'mc', prompt: 'What is the atrial capture threshold?', options: ['2.2 mA', '4.4 mA', '10 mA', '1.2 mA'], answer: 0, explain: '2.2 mA is the lowest output that gives consistent 1:1 capture. 4.4 mA is twice the threshold: the safety value you set next, not the threshold itself. 10 mA was the starting output.' } },
-    { hl: ['knA'], do: 'Set A output to at least 2× the threshold.', check: () => S.d.aOut >= 4.4, ok: 'Example from your slides: captures at 3 mA, leave at 6 mA. The 5392 guide says 2 to 3 times.' },
-    { hl: ['knRate'], do: 'Reset the rate to the prescribed 90 ppm.', check: () => S.d.rate <= 92 }
+    { text: '<b>Capture threshold</b> = the minimum output that depolarizes the myocardium. Evidence of capture is a pacing spike followed by a P wave (atrium) or QRS (ventricle). A paced rhythm must be present and the patient stable.<br><br>Thresholds often <b>rise over the days after surgery</b> as the wires age, so yesterday’s safety margin may be gone today. That is why this is a daily check.' },
+    { look: { ev: e => e.type === 'AP' && e.captured }, red: [], see: 'spike, then P wave: capture', hl: ['knRate'], do: 'Set the rate about 10 above the intrinsic rate (at least 105 ppm) so the atrium is paced.', check: () => S.d.rate >= 105 && capStreakSince('AP') >= 3, ok: 'Every spike is followed by a P wave: 1:1 capture at a high output.' },
+    { look: { ev: e => e.type === 'AP' && e.reason === 'threshold' }, red: ['rowA'], see: 'a spike with no P wave after it: loss of capture', hl: ['knA', 'tbEvents'], do: 'Decrease A OUTPUT one click at a time, watching the monitor, until a spike is NOT followed by a P wave.', check: () => histSince(e => e.type === 'AP' && e.reason === 'threshold').length > 0, ok: 'Loss of capture: the PACE light still flashed, but no P wave followed the spike.' },
+    { look: { ev: e => e.type === 'AP' && e.captured }, red: ['rowA'], see: 'every spike has a P wave again, and the output where that happened', hl: ['knA'], do: 'Increase A OUTPUT until every spike captures again (1:1).', check: () => capStreakSince('AP') >= 4 },
+    { red: ['rowA'], see: 'A OUTPUT', q: { type: 'mc', prompt: 'What is the atrial capture threshold?', options: ['2.2 mA', '4.4 mA', '10 mA', '1.2 mA'], answer: 0, explain: '2.2 mA is the lowest output that gives consistent 1:1 capture. 4.4 mA is twice the threshold: the safety value you set next, not the threshold itself. 10 mA was the starting output.' } },
+    { red: ['rowA'], see: 'the safety margin is set', hl: ['knA'], do: 'Set A output to at least 2× the threshold.', check: () => S.d.aOut >= 4.4, ok: 'Example from your slides: captures at 3 mA, leave at 6 mA. The 5392 guide says 2 to 3 times.' },
+    { red: ['rowR'], see: 'the prescribed rate is restored', hl: ['knRate'], do: 'Reset the rate to the prescribed 90 ppm.', check: () => S.d.rate <= 92 }
   ]
 },
 {
@@ -2268,10 +2391,10 @@ const LESSONS = [
   device: { mode: 'DDD', rate: 120, aOut: 5, vOut: 8, avi: 120, url: 180, pvarp: 250, man: MAN },
   steps: [
     { text: 'This infant has complete heart block: every ventricular beat is already paced, so the paced rhythm is present. <b>Work quickly.</b> When capture is lost, the only perfusing rhythm is a slow escape. Watch the arterial line. (If AV conduction is intact, shorten the A-V interval so the ventricle is paced during testing.)' },
-    { hl: ['knV'], do: 'Decrease V OUTPUT until a ventricular spike is not followed by a QRS.', check: () => histSince(e => e.type === 'VP' && e.reason === 'threshold').length > 0 },
-    { hl: ['knV'], do: 'Immediately increase V OUTPUT until every spike captures (1:1).', check: () => capStreakSince('VP') >= 4 },
-    { q: { type: 'mc', prompt: 'What is the ventricular capture threshold?', options: ['1.8 mA', '3.6 mA', '8 mA', '0.8 mA'], answer: 0, explain: '1.8 mA is the lowest output with consistent 1:1 ventricular capture. 3.6 mA is twice the threshold, the value you program next. 8 mA was the starting output.' } },
-    { hl: ['knV'], do: 'Set V output to at least 2× the threshold.', check: () => S.d.vOut >= 3.6 }
+    { look: { ev: e => e.type === 'VP' && e.reason === 'threshold' }, red: ['rowV', 'vitABP'], see: 'a spike with no QRS after it, and the pressure falling', hl: ['knV'], do: 'Decrease V OUTPUT until a ventricular spike is not followed by a QRS.', check: () => histSince(e => e.type === 'VP' && e.reason === 'threshold').length > 0 },
+    { look: { ev: e => e.type === 'VP' && e.captured }, red: ['rowV'], see: 'every spike has a wide QRS again', hl: ['knV'], do: 'Immediately increase V OUTPUT until every spike captures (1:1).', check: () => capStreakSince('VP') >= 4 },
+    { red: ['rowV'], see: 'V OUTPUT', q: { type: 'mc', prompt: 'What is the ventricular capture threshold?', options: ['1.8 mA', '3.6 mA', '8 mA', '0.8 mA'], answer: 0, explain: '1.8 mA is the lowest output with consistent 1:1 ventricular capture. 3.6 mA is twice the threshold, the value you program next. 8 mA was the starting output.' } },
+    { red: ['rowV'], see: 'the safety margin is set', hl: ['knV'], do: 'Set V output to at least 2× the threshold.', check: () => S.d.vOut >= 3.6 }
   ]
 },
 {
@@ -2281,13 +2404,13 @@ const LESSONS = [
   device: { mode: 'DDD', rate: 100, aOut: 5, vOut: 5, avi: 180, man: MAN },
   steps: [
     { hl: ['fenceCard'], text: '<b>Only if stable enough:</b> the patient must have an underlying rhythm and tolerate a brief period without pacing. This child is in sinus rhythm at about 108 with good pressure: safe to test.<br><br>Think of sensitivity as a <b>fence</b>. The pacemaker sees only what is taller than the fence. Lower fence (smaller mV) = more sensitive.' },
-    { hl: ['knRate'], do: 'Set the rate at least 10 below the intrinsic rate (98 ppm or lower).', check: () => S.d.rate <= 98 },
-    { hl: ['knA'], do: 'Turn A OUTPUT to the lowest non-zero setting, 0.1 mA, so a missed beat can’t trigger a competitive pulse.', check: () => S.d.aOut > 0 && S.d.aOut <= 0.2 },
-    { hl: ['lcdL', 'knDial', 'fenceCard'], do: 'Highlight A Sensitivity. Turn the menu dial counterclockwise (bigger mV, higher fence) until A SENSE stops flashing and A PACE starts.', check: () => { const ok = typeof S.d.aSens === 'number' && S.d.aSens > S.p.aAmp; if (ok) T.mem.raised = true; return ok; }, ok: 'The fence is now taller than the P waves: the pacemaker cannot see them (undersensing).' },
-    { hl: ['knDial', 'fenceCard'], do: 'Turn clockwise (smaller mV) until A SENSE flashes with every P wave again and PACE stops.', check: () => typeof S.d.aSens === 'number' && S.d.aSens <= S.p.aAmp && recent(3000, e => e.type === 'MK' && e.code === 'AS').length >= 2 },
-    { q: { type: 'mc', prompt: 'What is the atrial sensing threshold (the least sensitive setting that still senses every P wave)?', options: ['2.0 mV', '1.0 mV', '0.5 mV', '4.0 mV'], answer: 0, explain: 'Sensing stops above 2.0 mV, so 2.0 mV is the threshold. 1.0 mV is half of it: the value you program for a 2:1 safety margin. 0.5 mV is the usual atrial default.' } },
-    { hl: ['knDial'], do: 'Set A sensitivity to half the threshold or less (1.0 mV or lower).', check: () => typeof S.d.aSens === 'number' && S.d.aSens <= 1.0, ok: 'Example from your slides: senses at 6 mV, set 3 mV. Typical defaults are 0.5 mV (A) and 2.0 mV (V). Some attendings prefer one-third of threshold: follow local practice.' },
-    { hl: ['knA', 'knRate'], do: 'Restore A output (5 mA) and the rate (100 ppm).', check: () => S.d.aOut >= 5 && S.d.rate >= 100 },
+    { red: ['rowR', 'ledRow'], see: 'only the blue SENSE lights: the child’s own rhythm leads', hl: ['knRate'], do: 'Set the rate at least 10 below the intrinsic rate (98 ppm or lower).', check: () => S.d.rate <= 98 },
+    { red: ['rowA'], see: 'minimum A output', hl: ['knA'], do: 'Turn A OUTPUT to the lowest non-zero setting, 0.1 mA, so a missed beat can’t trigger a competitive pulse.', check: () => S.d.aOut > 0 && S.d.aOut <= 0.2 },
+    { look: { ev: e => e.type === 'AP' && e.delivered }, red: ['ledRow', 'fenceCard'], see: 'A PACE instead of A SENSE: the fence is now taller than the P wave', hl: ['lcdL', 'knDial', 'fenceCard'], do: 'Highlight A Sensitivity. Turn the menu dial counterclockwise (bigger mV, higher fence) until A SENSE stops flashing and A PACE starts.', check: () => { const ok = typeof S.d.aSens === 'number' && S.d.aSens > S.p.aAmp; if (ok) T.mem.raised = true; return ok; }, ok: 'The fence is now taller than the P waves: the pacemaker cannot see them (undersensing).' },
+    { red: ['ledRow', 'fenceCard'], see: 'A SENSE with every P wave: the fence is below the P wave', hl: ['knDial', 'fenceCard'], do: 'Turn clockwise (smaller mV) until A SENSE flashes with every P wave again and PACE stops.', check: () => typeof S.d.aSens === 'number' && S.d.aSens <= S.p.aAmp && recent(3000, e => e.type === 'MK' && e.code === 'AS').length >= 2 },
+    { red: ['lcdL'], see: 'A Sensitivity', q: { type: 'mc', prompt: 'What is the atrial sensing threshold (the least sensitive setting that still senses every P wave)?', options: ['2.0 mV', '1.0 mV', '0.5 mV', '4.0 mV'], answer: 0, explain: 'Sensing stops above 2.0 mV, so 2.0 mV is the threshold. 1.0 mV is half of it: the value you program for a 2:1 safety margin. 0.5 mV is the usual atrial default.' } },
+    { red: ['lcdL', 'fenceCard'], see: 'the fence is set at half the P wave threshold', hl: ['knDial'], do: 'Set A sensitivity to half the threshold or less (1.0 mV or lower).', check: () => typeof S.d.aSens === 'number' && S.d.aSens <= 1.0, ok: 'Example from your slides: senses at 6 mV, set 3 mV. Typical defaults are 0.5 mV (A) and 2.0 mV (V). Some attendings prefer one-third of threshold: follow local practice.' },
+    { red: ['rowA', 'rowR'], see: 'outputs and rate are restored', hl: ['knA', 'knRate'], do: 'Restore A output (5 mA) and the rate (100 ppm).', check: () => S.d.aOut >= 5 && S.d.rate >= 100 },
     { text: 'Test the ventricular channel the same way, separately: rate 10 below intrinsic, V output to minimum, raise V sensitivity until V SENSE stops, lower until it returns, set half. For V, you want to see the trees (QRS) but not the bushes (P and T waves).' }
   ]
 },
@@ -2297,11 +2420,11 @@ const LESSONS = [
   patient: { age: 'infant', rhythm: 'sinus', atrialRate: 135, av: 'absent', escape: 'junctional', escapeRate: 50, aThr: 1, vThr: 1.5, aAmp: 2.5, vAmp: 7, vNoise: 1.6 },
   device: { mode: 'DDD', rate: 120, aOut: 5, vOut: 5, aSens: 0.5, vSens: 1.0, avi: 120, url: 180, pvarp: 250, man: MAN },
   steps: [
-    { hl: ['tbEvents'], do: 'Watch the pauses. Turn on “Show electrical events”: VS* marks signals the pacemaker mistook for a beat.', check: () => C.APP.showEvents },
-    { hl: ['fenceCard'], q: { type: 'mc', prompt: 'What is happening?', options: ['Oversensing: the fence is so low the pacemaker sees noise and T waves and withholds pacing', 'Loss of capture', 'Undersensing', 'Battery failure'], answer: 0, explain: 'Oversensing gives underpacing. Expected spikes are missing.' } },
-    { hl: ['lcdL', 'knDial'], do: 'Raise V sensitivity (higher fence) until noise is not sensed, staying well below the QRS: 2.0–3.5 mV.', check: () => typeof S.d.vSens === 'number' && S.d.vSens >= 2 && S.d.vSens <= 3.5 && !recent(5000, e => e.type === 'MK' && e.code === 'VS' && (e.src === 'noise' || e.src === 'T')).length },
-    { enter: () => { S.setPatient({ aAmp: 0.9 }, 'lesson', true); S.setDevice({ aSens: 2 }, 'lesson'); }, hl: ['fenceCard', 'knDial'], do: 'Now the P waves are smaller and A sensitivity is 2.0 mV. The atrium is being paced over the patient’s own P waves (undersensing = overpacing). Lower the A sensitivity number until every P wave is sensed.', check: () => typeof S.d.aSens === 'number' && S.d.aSens <= 0.8 && !recent(4000, e => e.type === 'A' && e.sensed === 'under').length },
-    { enter: () => { S.setPatient({ vConn: 'loose', vNoise: 0 }, 'lesson', true); }, hl: ['bs_reseat'], do: 'Pacing is now erratic: the V PACE light sometimes flashes with no spike at all. That is an open circuit, not a threshold problem. In the “Bedside actions” card (beside this lesson), press “Reseat cable connections”.', check: () => since(l => l.action === 'bedside' && l.kind === 'reseat') && S.p.vConn === 'on', ok: 'Systematic hardware check: follow the wires from patient to cable to pacemaker. Escalate if a wire itself is the problem.' }
+    { look: { ev: e => e.type === 'MK' && e.ch === 'V' && e.code === 'VS' && e.src !== 'R' }, red: [], see: 'VS* markers where there is no QRS', hl: ['tbEvents'], do: 'Watch the pauses. Turn on “Show electrical events” at the top of the patient monitor: VS* marks signals the pacemaker mistook for a beat.', check: () => C.APP.showEvents },
+    { look: { ev: e => e.type === 'MK' && e.ch === 'V' && e.code === 'VS' && e.src !== 'R' }, red: ['fenceCard'], see: 'the fence is low enough to see noise', hl: ['fenceCard'], q: { type: 'mc', prompt: 'What is happening?', options: ['Oversensing: the fence is so low the pacemaker sees noise and T waves and withholds pacing', 'Loss of capture', 'Undersensing', 'Battery failure'], answer: 0, explain: 'Oversensing gives underpacing. Expected spikes are missing.' } },
+    { look: { ev: e => e.type === 'VP' && e.captured }, red: ['fenceCard'], see: 'pacing is regular again, with the fence above the noise', hl: ['lcdL', 'knDial'], do: 'Raise V sensitivity (higher fence) until noise is not sensed, staying well below the QRS: 2.0–3.5 mV.', check: () => typeof S.d.vSens === 'number' && S.d.vSens >= 2 && S.d.vSens <= 3.5 && !recent(5000, e => e.type === 'MK' && e.code === 'VS' && (e.src === 'noise' || e.src === 'T')).length },
+    { red: ['fenceCard', 'ledRow'], see: 'A SENSE is back: the fence is below the small P waves', enter: () => { S.setPatient({ aAmp: 0.9 }, 'lesson', true); S.setDevice({ aSens: 2 }, 'lesson'); }, hl: ['fenceCard', 'knDial'], do: 'Now the P waves are smaller and A sensitivity is 2.0 mV. The atrium is being paced over the patient’s own P waves (undersensing = overpacing). Lower the A sensitivity number until every P wave is sensed.', check: () => typeof S.d.aSens === 'number' && S.d.aSens <= 0.8 && !recent(4000, e => e.type === 'A' && e.sensed === 'under').length },
+    { look: { ev: e => e.type === 'VP' && e.captured }, red: ['bs_reseat'], see: 'a spike and QRS every time once the connection is secure', enter: () => { S.setPatient({ vConn: 'loose', vNoise: 0 }, 'lesson', true); }, hl: ['bs_reseat'], do: 'Pacing is now erratic: the V PACE light sometimes flashes with no spike at all. That is an open circuit, not a threshold problem. In the “Bedside actions” card (beside this lesson), press “Reseat cable connections”.', check: () => since(l => l.action === 'bedside' && l.kind === 'reseat') && S.p.vConn === 'on', ok: 'Systematic hardware check: follow the wires from patient to cable to pacemaker. Escalate if a wire itself is the problem.' }
   ]
 },
 {
@@ -2311,12 +2434,12 @@ const LESSONS = [
   device: { mode: 'DDI', rate: 60, aOut: 10, vOut: 10 },
   steps: [
     { text: 'Rapid atrial pacing is used to convert <b>re-entrant</b> atrial tachycardias (atrial flutter, SVT). Automatic rhythms like JET are only transiently suppressed. <b>Always verify the atrial wires are on the atrial channel</b>: rapid pacing of the ventricle can cause VF. RAP may also accelerate a tachycardia or cause fibrillation.' },
-    { hl: ['bs_defib'], do: 'Get the defibrillator and pads to the bedside: in the “Bedside actions” card (beside this lesson), press “Defibrillator / transcutaneous pacing ready”.', check: () => since(l => l.action === 'bedside' && l.kind === 'defib') },
-    { hl: ['tbFreeze', 'tbAEG'], q: { type: 'mc', prompt: 'Use the Atrial ECG trace and the calipers: what is the atrial rate?', options: ['About 280 bpm', 'About 140 bpm', 'About 72 bpm', 'About 350 bpm'], answer: 0, explain: 'About 280: count the flutter deflections on the atrial ECG. 140 is the ventricular rate (2:1 conduction), and about 350 is the RAP rate you will choose (20–30% faster than the flutter).' } },
-    { hl: ['knA'], do: 'Set A output to 20 mA (maximal output promotes capture at fast rates).', check: () => S.d.aOut >= 20 },
-    { hl: ['lcdL', 'kUp', 'kDown', 'kEnter'], do: 'Open the RAP screen: highlight Rapid Atrial Pacing and press ENTER.', check: () => C.APP.lower.screen === 'rap', ok: 'The 5392 opens RAP at 250 ppm (range 80–800). Pacing continues at current settings until you hold ENTER. (Your slide notes mention MENU/SELECT and a default of 320: that describes an older model. The 5392 uses the arrow keys and ENTER.)' },
-    { hl: ['knDial'], do: 'Set the RAP rate 20–30% faster than the atrial rate (about 340–360 ppm).', check: () => S.d.rapRate >= 330 && S.d.rapRate <= 370 },
-    { hl: ['kEnter'], do: 'Press and HOLD ENTER (up to 10 seconds). Watch for atrial capture at the rapid rate, then release abruptly.', check: () => since(l => l.action === 'rap' && l.on === false && l.dur <= 10500 && l.good >= 6), ok: 'Look at the rhythm after release. If unsuccessful, repeat; consider a faster rate or a longer burst.' },
+    { red: ['bs_defib'], see: 'safety first: this is done before any burst', hl: ['bs_defib'], do: 'Get the defibrillator and pads to the bedside: in the “Bedside actions” card (beside this lesson), press “Defibrillator / transcutaneous pacing ready”.', check: () => since(l => l.action === 'bedside' && l.kind === 'defib') },
+    { look: { lane: 'aeg' }, red: [], see: 'the atrial ECG, where each flutter wave is clear', hl: ['tbFreeze', 'tbAEG'], q: { type: 'mc', prompt: 'Use the Atrial ECG trace and the calipers: what is the atrial rate?', options: ['About 280 bpm', 'About 140 bpm', 'About 72 bpm', 'About 350 bpm'], answer: 0, explain: 'About 280: count the flutter deflections on the atrial ECG. 140 is the ventricular rate (2:1 conduction), and about 350 is the RAP rate you will choose (20–30% faster than the flutter).' } },
+    { red: ['rowA'], see: 'maximum atrial output', hl: ['knA'], do: 'Set A output to 20 mA (maximal output promotes capture at fast rates).', check: () => S.d.aOut >= 20 },
+    { red: ['lcdL'], see: 'the RAP screen', hl: ['lcdL', 'kUp', 'kDown', 'kEnter'], do: 'Open the RAP screen: highlight Rapid Atrial Pacing and press ENTER.', check: () => C.APP.lower.screen === 'rap', ok: 'The 5392 opens RAP at 250 ppm (range 80–800). Pacing continues at current settings until you hold ENTER. (Your slide notes mention MENU/SELECT and a default of 320: that describes an older model. The 5392 uses the arrow keys and ENTER.)' },
+    { red: ['lcdL'], see: 'the RAP rate', hl: ['knDial'], do: 'Set the RAP rate 20–30% faster than the atrial rate (about 340–360 ppm).', check: () => S.d.rapRate >= 330 && S.d.rapRate <= 370 },
+    { look: { ev: e => e.type === 'A' && e.kind === 'sinus' }, red: ['vitHR'], see: 'the rhythm after release', hl: ['kEnter'], do: 'Press and HOLD ENTER (up to 10 seconds). Watch for atrial capture at the rapid rate, then release abruptly.', check: () => since(l => l.action === 'rap' && l.on === false && l.dur <= 10500 && l.good >= 6), ok: 'Look at the rhythm after release. If unsuccessful, repeat; consider a faster rate or a longer burst.' },
     { text: 'Your competency form describes the same burst: 20 mA, 20–30% faster than the atrial rate, up to 10 seconds, then abruptly stop. An alternative stepwise approach (form item 8b) paces 20 bpm faster and steps up every 30 seconds until 1:1 capture.' }
   ]
 },
@@ -2327,10 +2450,10 @@ const LESSONS = [
   device: { mode: 'AAI', rate: 120, aOut: 6 },
   steps: [
     { text: 'JET is an <b>automatic</b> rhythm from the AV junction, common after surgery near the AV node. Pacing the atrium just faster than the junctional rate can restore AV synchrony if AV conduction can follow. It does not terminate JET.' },
-    { hl: ['tbFreeze'], q: { type: 'mc', prompt: 'Look at the narrow QRS complexes. What is the junctional (ventricular) rate?', options: ['About 185 bpm', 'About 150 bpm', 'About 120 bpm', 'About 250 bpm'], answer: 0, explain: 'About 185: the narrow QRS complexes come from the junction. The slower P waves (about 150) are the dissociated sinus rhythm, and 120 is only the pacemaker’s programmed rate.' } },
-    { hl: ['knRate'], do: 'Raise the rate about 10 above the junctional rate (195 ppm or more) and get 8 consecutive atrial-paced beats conducted to the ventricles.', check: () => H.pacedConductedStreak(S, T.enterT).best >= 8, ok: 'AV synchrony restored: each paced P wave conducts with a narrow QRS.' },
-    { hl: ['knRate'], do: 'Briefly slow the rate to 170 and watch the junctional beats return.', check: () => histSince(e => e.type === 'V' && e.kind === 'junctional').length >= 3, ok: 'The JET was there all along: pacing outran it but did not terminate it.' },
-    { hl: ['knRate'], do: 'Resume pacing above the junctional rate.', check: () => H.pacedConductedStreak(S, T.enterT).cur >= 6 },
+    { look: { ev: e => e.type === 'V' && e.kind === 'junctional' }, red: ['vitHR'], see: 'narrow junctional beats', hl: ['tbFreeze'], q: { type: 'mc', prompt: 'Look at the narrow QRS complexes. What is the junctional (ventricular) rate?', options: ['About 185 bpm', 'About 150 bpm', 'About 120 bpm', 'About 250 bpm'], answer: 0, explain: 'About 185: the narrow QRS complexes come from the junction. The slower P waves (about 150) are the dissociated sinus rhythm, and 120 is only the pacemaker’s programmed rate.' } },
+    { look: { ev: e => e.type === 'V' && e.kind === 'conducted', span: [140, 90] }, red: ['vitABP'], see: 'each paced P wave conducts, and the pressure improves', hl: ['knRate'], do: 'Raise the rate about 10 above the junctional rate (195 ppm or more) and get 8 consecutive atrial-paced beats conducted to the ventricles.', check: () => H.pacedConductedStreak(S, T.enterT).best >= 8, ok: 'AV synchrony restored: each paced P wave conducts with a narrow QRS.' },
+    { look: { ev: e => e.type === 'V' && e.kind === 'junctional' }, red: [], see: 'the junctional beats are back', hl: ['knRate'], do: 'Briefly slow the rate to 170 and watch the junctional beats return.', check: () => histSince(e => e.type === 'V' && e.kind === 'junctional').length >= 3, ok: 'The JET was there all along: pacing outran it but did not terminate it.' },
+    { look: { ev: e => e.type === 'V' && e.kind === 'conducted', span: [140, 90] }, red: ['rowR'], see: 'AV synchrony again', hl: ['knRate'], do: 'Resume pacing above the junctional rate.', check: () => H.pacedConductedStreak(S, T.enterT).cur >= 6 },
     { q: { type: 'mc', prompt: 'A colleague suggests a rapid atrial pacing (RAP) burst to “break” the JET. What do you expect?', options: ['JET continues after the burst: it is an automatic focus, so RAP cannot terminate it (and may induce atrial fibrillation)', 'JET terminates, like atrial flutter', 'JET converts to complete heart block', 'The pacemaker will refuse to deliver RAP'], answer: 0, explain: 'RAP works by entering the excitable gap of a re-entrant circuit (atrial flutter, IART). JET is automatic: there is no circuit to interrupt. Treat JET with cooling, sedation, electrolytes, antiarrhythmics per your team, and atrial pacing just above the JET rate for AV synchrony. You can try it: open Patient controls and choose “Atrial flutter / IART” to practice RAP that works.' } },
     { text: 'Per the nursing guideline: pace faster than the junctional rate, then slowly decrease toward the desired synchronous rate; this requires an intact conduction system. Your slides list AOO for JET overdrive; AAI works the same way when the paced rate is above the intrinsic atrial rate.' }
   ]
@@ -2341,13 +2464,29 @@ const LESSONS = [
   patient: { age: 'infant', rhythm: 'sinus', atrialRate: 92, av: 'intact', pr: 115, maxCond: 230, escape: 'junctional', escapeRate: 70, contractility: 0.7, aThr: 1.2, vThr: 1.6, aAmp: 2.6, vAmp: 8 },
   device: { mode: 'AAI', rate: 80, aOut: 5, aSens: 0.5 },
   steps: [
-    { text: '<b>4-month-old, POD 1 after tetralogy of Fallot repair</b>, on dexmedetomidine for sedation. Sinus rhythm at about 90, MAP in the 40s, cool feet, urine output falling, lactate rising. The pacemaker is in AAI at 80 as backup, so it is not pacing.<br><br>An infant’s stroke volume has little reserve (and a stiff, postoperative right ventricle has less), so <b>cardiac output depends on heart rate</b>. Dexmedetomidine commonly slows the sinus rate.' },
-    { hl: ['tbEvents'], q: { type: 'mc', prompt: 'AV conduction is intact. Which pacing approach best supports cardiac output?', options: ['AAI at an age-appropriate rate above the sinus rate, keeping AV synchrony and normal ventricular activation', 'VVI at 140', 'DOO at 140 for guaranteed capture', 'Leave the pacemaker as backup and wait'], answer: 0, explain: 'With intact AV conduction, atrial pacing raises the rate while keeping the atrial kick and a narrow QRS. VVI loses AV synchrony; asynchronous modes risk competition.' } },
-    { enter: () => { T.mem.map0 = S.stats().map; T.mem.rateT = 0; }, hl: ['knRate'], do: 'Raise the RATE to 130–140 ppm and confirm every atrial spike is followed by a P wave and a conducted, narrow QRS.', check: () => S.d.mode === 'AAI' && S.d.rate >= 125 && S.d.rate <= 150 && H.pacedConductedStreak(S, T.enterT).cur >= 6, ok: 'AAI pacing with 1:1 AV conduction: AP followed by a narrow, conducted QRS.' },
-    { hl: ['tbART'], do: 'Watch the arterial line for about 10 seconds at the new rate.', check: () => { if (S.d.rate >= 125 && !T.mem.rateT) T.mem.rateT = S.t; const m = S.stats().map; return T.mem.rateT && S.t - T.mem.rateT > 8000 && m >= (T.mem.map0 || 0) + 3; }, ok: 'Higher rate with preserved AV synchrony raised cardiac output and blood pressure.' },
-    { hl: ['knA'], do: 'This patient will rely on atrial capture now. Make sure A output is at least 2× the atrial capture threshold (threshold 1.2 mA).', check: () => S.d.aOut >= 2.4 },
+    { text: '<b>4-month-old, POD 1 after tetralogy of Fallot repair</b>, on dexmedetomidine for sedation. Sinus rhythm at about 90, MAP in the 40s, cool feet, urine output falling, lactate rising. The pacemaker is in AAI at 80 as backup, so it is not pacing.<br><br><b>MAP = CO × SVR, and CO = HR × SV.</b> When the heart rate falls, output and perfusion fall with it. An infant’s stroke volume has little reserve (and a stiff, postoperative right ventricle has less), so <b>cardiac output depends on heart rate</b>. Dexmedetomidine commonly slows the sinus rate.' },
+    { red: ['vitHR', 'vitABP'], see: 'slow rate, low pressure', hl: ['tbEvents'], q: { type: 'mc', prompt: 'AV conduction is intact. Which pacing approach best supports cardiac output?', options: ['AAI at an age-appropriate rate above the sinus rate, keeping AV synchrony and normal ventricular activation', 'VVI at 140', 'DOO at 140 for guaranteed capture', 'Leave the pacemaker as backup and wait'], answer: 0, explain: 'With intact AV conduction, atrial pacing raises the rate while keeping the atrial kick and a narrow QRS. VVI loses AV synchrony; asynchronous modes risk competition.' } },
+    { look: { ev: e => e.type === 'V' && e.kind === 'conducted', span: [160, 100] }, red: ['vitHR'], see: 'paced P wave, then a narrow QRS', enter: () => { T.mem.map0 = S.stats().map; T.mem.rateT = 0; }, hl: ['knRate'], do: 'Raise the RATE to 130–140 ppm and confirm every atrial spike is followed by a P wave and a conducted, narrow QRS.', check: () => S.d.mode === 'AAI' && S.d.rate >= 125 && S.d.rate <= 150 && H.pacedConductedStreak(S, T.enterT).cur >= 6, ok: 'AAI pacing with 1:1 AV conduction: AP followed by a narrow, conducted QRS.' },
+    { look: { lane: 'art' }, red: ['vitABP'], see: 'the pressure is higher at the new rate', hl: ['tbART'], do: 'Watch the arterial line for about 10 seconds at the new rate.', check: () => { if (S.d.rate >= 125 && !T.mem.rateT) T.mem.rateT = S.t; const m = S.stats().map; return T.mem.rateT && S.t - T.mem.rateT > 8000 && m >= (T.mem.map0 || 0) + 3; }, ok: 'Higher rate with preserved AV synchrony raised cardiac output and blood pressure.' },
+    { red: ['rowA'], see: 'A OUTPUT against a threshold of 1.2 mA', hl: ['knA'], do: 'This patient will rely on atrial capture now. Make sure A output is at least 2× the atrial capture threshold (threshold 1.2 mA).', check: () => S.d.aOut >= 2.4 },
     { q: { type: 'mc', prompt: 'What else belongs in your plan?', options: ['Tell the team, review the dexmedetomidine dose, reassess perfusion (lactate, urine output, capillary refill) and document the pacing indication and settings', 'Keep raising the rate toward 200 for maximum output', 'Switch to VVI to be safe', 'Turn the pacemaker off as soon as the pressure improves'], answer: 0, explain: 'Pacing treats the rate; the team should also address the cause. Very fast rates shorten filling time and raise myocardial oxygen demand, so pick the lowest rate that restores perfusion.' } },
     { text: 'Watch the PR interval. Dexmedetomidine and postoperative edema can also slow AV conduction. If the PR lengthens or P waves stop conducting (Mobitz I/II or complete block), AAI no longer helps: switch to DDD. Recheck the underlying rhythm every day.' }
+  ]
+},
+{
+  title: 'Can the wires come out?', min: 7,
+  goal: 'Test whether AV conduction has recovered, and plan safe wire removal or the next step.',
+  patient: { age: 'child', rhythm: 'sinus', atrialRate: 112, av: 'intact', pr: 165, maxCond: 200, escape: 'junctional', escapeRate: 50, aThr: 1.4, vThr: 1.8, aAmp: 2.6, vAmp: 8 },
+  device: { mode: 'DDD', rate: 90, aOut: 5, vOut: 5, avi: 100, url: 180, pvarp: 250, man: MAN },
+  steps: [
+    { look: { ev: e => e.type === 'VP' && e.captured, span: [130, 230] }, red: ['lcdL'], hl: ['lcdL'], see: 'every P wave is followed by a paced QRS after an A-V interval of 100 ms', text: '<b>3-year-old, POD 4 after VSD repair.</b> Complete heart block in the OR, DDD pacing since. Every QRS on the monitor is paced.<br><br>Is the block still there? You cannot tell yet: the pacemaker fires 100 ms after each P wave, before the child’s own AV node has a chance to conduct.' },
+    { hl: ['lcdL', 'kUp', 'kDown', 'knDial'], do: 'Give the AV node time. Highlight A-V Interval and turn the menu dial up to at least 200 ms.', check: () => S.d.avi >= 200 && recent(4000, e => e.type === 'V' && e.kind === 'conducted').length >= 4, look: { ev: e => e.type === 'V' && e.kind === 'conducted', span: [190, 110] }, red: ['ledRow'], see: 'the child’s own narrow QRS, with V SENSE instead of V PACE', ok: 'Conduction is back. A longer A-V interval lets the child’s own beat arrive first, and the pacemaker inhibits.' },
+    { look: { ev: e => e.type === 'V' && e.kind === 'conducted', span: [190, 110] }, red: [], see: 'P wave, then a narrow QRS, with no spikes', q: { type: 'mc', prompt: 'What does this tell you?', options: ['AV conduction has returned at this rate, with a PR of about 165 ms; keep watching before removing the wires', 'The wires can be pulled right now without further review', 'V output is below threshold', 'The pacemaker is oversensing'], answer: 0, explain: 'One good look is not enough. Block can come and go, so confirm conduction over time, review the rhythm with the team and EP, and get a 12-lead ECG.' } },
+    { hl: ['knRate'], do: 'Make the pacemaker a backup only: lower the RATE to 60–70 ppm and leave the outputs unchanged. Watch for 6 seconds without pacing.', check: () => S.d.rate >= 60 && S.d.rate <= 70 && S.d.aOut >= 5 && S.d.vOut >= 5 && S.t - T.enterT > 6000 && !recent(6000, e => e.type === 'AP' || e.type === 'VP').length, red: ['ledRow', 'vitABP'], see: 'only SENSE lights, and a steady pressure', ok: 'A stable rhythm and pressure of their own, with the pacemaker still there if needed.' },
+    { text: '<b>Before removal:</b> a stable rhythm with no pacing need, team agreement, and a coagulation and platelet check. In adults the wires usually come out on day 3–4. In children it depends on the rhythm and the repair, so follow your unit’s policy.<br><br><b>After removal:</b> continuous monitoring and frequent vital signs. The complication to fear is <b>bleeding into the pericardium</b>.' },
+    { q: { type: 'mc', prompt: 'One hour after the wires are removed, this child is pale and cool with HR 165, fast breathing and a normal blood pressure. What do you do?', options: ['Suspect tamponade: call the surgeon and attending now, get an urgent echo, and prepare for resuscitation', 'Give acetaminophen and recheck in 2 hours', 'Wait, because the blood pressure is normal', 'Start a beta-blocker for the heart rate'], answer: 0, explain: 'Tachycardia, tachypnea, pallor and cool skin after wire removal are tamponade until proven otherwise. Hypotension is a late sign in children.' } },
+    { q: { type: 'mc', prompt: 'A different child still has complete heart block on POD 10. What is the next step?', options: ['Discuss a permanent pacemaker with EP: block lasting at least 7–10 days after surgery is a Class I indication', 'Remove the wires, because they are 10 days old', 'Keep temporary pacing for 6 more weeks', 'Switch to AAI and discharge'], answer: 0, explain: 'In children, 94% of transient block has resolved by day 10, so waiting longer adds little (Romer 2019; PACES 2021). Adult guidance uses at least 5 days, so do not apply that number to children.' } },
+    { text: '<b>Take it to rounds.</b> Every day, ask: Does this patient still need the wires? What is underneath? Do the wires still capture and sense?<br><br>AV block can return after it seems to resolve, so families should know to report fainting, and the history belongs in the discharge summary.<br><br><span class="muted small">Sources: <a href="https://doi.org/10.1016/j.jtcvs.2018.09.142" target="_blank" rel="noopener">Romer 2019</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8577082" target="_blank" rel="noopener">PACES 2021</a>. Lesson prompted by <a href="https://www.instagram.com/p/DfxK7KikvNJ/" target="_blank" rel="noopener">CTS Bites</a> (adult summary).</span>' }
   ]
 }
 ];
@@ -2358,10 +2497,12 @@ const WHERE = {
   knDial: 'Menu parameter dial: the MENU DIAL knob near the bottom of the pacemaker', lcdL: 'Lower screen of the pacemaker', lcdU: 'Upper screen of the pacemaker',
   kUp: '▲ and ▼ keys on the right side of the pacemaker', kEnter: 'ENTER key (↵) on the right side of the pacemaker', kLock: 'Lock key (key symbol) on the right side of the pacemaker',
   kPause: 'PAUSE key at the bottom right of the pacemaker', kDOO: 'DOO emergency key at the top of the pacemaker', kOnOff: 'On/off key at the top right of the pacemaker',
+  ledRow: 'PACE and SENSE lights at the top of the pacemaker', rowR: 'RATE on the upper screen', rowA: 'A OUTPUT on the upper screen', rowV: 'V OUTPUT on the upper screen',
+  wireFig: 'Wire diagram, next to this lesson', vitABP: 'Blood pressure on the patient monitor', vitHR: 'Heart rate on the patient monitor',
   setupCard: '“Identify and connect the pacing wires” card, next to this lesson', su_go: '“Connect” button at the bottom of the wires card', su_tug: '“Tug test connections” button in the wires card',
   bedsideCard: '“Bedside actions” card, next to this lesson', bs_defib: '“Defibrillator / transcutaneous pacing ready” button in the Bedside actions card',
   bs_reseat: '“Reseat cable connections” button in the Bedside actions card', bs_escalate: '“Escalate to provider / EP” button in the Bedside actions card',
-  fenceCard: 'Fence diagram, further down in this lesson', tbEvents: '“Show electrical events” button under the monitor',
+  fenceCard: 'Fence diagram, further down in this lesson', tbEvents: '“Show electrical events” button at the top of the patient monitor',
   tbFreeze: '“Freeze screen” button under the monitor (then drag across the monitor for calipers)', tbAEG: '“Atrial ECG” trace on the monitor', tbART: 'Arterial line (red trace) on the monitor'
 };
 function showMe(ids) {
@@ -2369,13 +2510,36 @@ function showMe(ids) {
   if (!els.length) return;
   const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   els[0].scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
-  els.forEach(el => { el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2200); });
+  
+}
+
+/* ---------- what to look at ----------
+   Teal pulse = the control to use now. Red box = the area that matters, shown while it is described and when a step is done.
+   Step fields: hl (controls), red (ids to box when done; defaults to hl), look (box on the trace: { ev, span, lane }), see (caption). */
+const lookIds = st => st.red || st.hl || [];
+function mark() {
+  const st = LESSONS[T.li].steps[T.si], key = `${T.li}.${T.si}.${T.done}`;
+  if (T.marked === key) return; T.marked = key;
+  document.querySelectorAll('.look').forEach(el => el.classList.remove('look'));
+  C.APP.look = T.done && st.look ? st.look : null;
+  C.highlight(T.done ? [] : st.hl || []);
+  if (T.done) lookIds(st).forEach(id => { const el = $(id); if (el) el.classList.add('look'); });
+}
+function foldBedside(open) {
+  $('bedsideFold').hidden = !open; const b = $('bedsideToggle');
+  b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'Hide' : 'Show';
+}
+// Re-render without losing an answer the learner has already picked.
+function keepAnswer(f) {
+  const r = document.querySelector('input[name="tq"]:checked'), v = r ? r.value : T.pick; f();
+  T.pick = v; const n = v != null && document.querySelector(`input[name="tq"][value="${v}"]`); if (n) n.checked = true;
 }
 
 /* ---------- rendering ---------- */
 function startLesson(i) {
   T.li = i; const L = LESSONS[i];
   C.loadPatient(L.patient, L.device, 100 + i);
+  document.querySelector('.below').classList.toggle('wires', !!L.setup);
   if (L.setup) C.setupWidget({ kind: L.setup, mode: 'teach' }); else C.hideSetup();
   enterStep(0);
 }
@@ -2383,29 +2547,43 @@ function enterStep(i) {
   T.si = i; T.done = false; T.enterT = S.t; T.logIdx = S.log.length; T.answered = null; T.tries = 0;
   const st = LESSONS[T.li].steps[i];
   if (st.enter) st.enter();
-  C.highlight(st.hl || []);
+  if (st.wf) C.wireFocus(st.wf);
+  if ((st.hl || []).some(id => id.startsWith('bs_'))) foldBedside(true);
+  T.marked = null;
   if (!st.check && !st.q) T.done = true;
-  render();
+  render(); mark();
 }
 function render() {
   const L = LESSONS[T.li], st = L.steps[T.si];
   const prog = T.progress;
   // The fence card lives in the side panel and is moved into lessons that teach sensing.
   const fc = $('fenceCard'); $('sidePanel').appendChild(fc); fc.hidden = true;
-  let h = `<section class="card"><div class="lessonbar"><select id="tLesson" aria-label="Choose a lesson">${LESSONS.map((l, i) => `<option value="${i}"${i === T.li ? ' selected' : ''}>${i + 1}. ${esc(l.title)}  ${prog[i] ? '✓' : `· ${l.min} min`}</option>`).join('')}</select><button class="btn sm" id="tPatient">Patient controls</button></div>
-    <h2 style="margin-top:10px">${esc(L.title)}</h2><p class="muted small" style="margin:0">${esc(L.goal)}</p>
-    <div class="steps" aria-label="Step ${T.si + 1} of ${L.steps.length}">${L.steps.map((s, i) => `<i class="${i < T.si ? 'done' : i === T.si ? 'cur' : ''}"></i>`).join('')}</div>
-    <div class="stepbox">${st.text ? `<p>${st.text}</p>` : ''}${st.do ? `<p class="do">${esc(st.do)}</p>` : ''}${st.do && st.hl && st.hl.some(id => WHERE[id]) ? `<div class="where"><span><b>Where:</b> ${st.hl.map(id => WHERE[id]).filter(Boolean).map(esc).join(' · ')}</span><button class="btn sm" id="tShow">Show me</button></div>` : ''}${st.q ? qHTML(st.q) : ''}<div id="stepFb"></div></div>${L.fence ? '<div id="lessonFence"></div>' : ''}
-    <div class="row" style="margin-top:10px;justify-content:space-between"><span class="row"><button class="btn sm" id="tPrev"${T.si === 0 ? ' disabled' : ''}>Back</button><button class="btn sm" id="tRestart">Restart lesson</button></span>
-    <button class="btn accent" id="tNext"${T.done ? '' : ' disabled'}>${T.si === L.steps.length - 1 ? (T.li === LESSONS.length - 1 ? 'Finish' : 'Next lesson') : 'Next'}</button></div></section>`;
+  const last = T.si === L.steps.length - 1;
+  const nextBtn = `<button class="btn accent" id="tNext"${T.done ? '' : ' disabled'}>${last ? (T.li === LESSONS.length - 1 ? 'Finish' : 'Next lesson') : 'Next'}</button>`;
+  const list = `<div class="les-pick" id="lesPick"><ol class="lessonlist">${LESSONS.map((l, i) => `<li><button data-lesson="${i}"${i === T.li ? ' aria-current="true"' : ''}><span class="n">${i + 1}</span><span>${esc(l.title)}</span><span class="muted small">${prog[i] ? '✓ done' : l.min + ' min'}</span></button></li>`).join('')}</ol><div class="row" style="margin-top:10px"><button class="btn sm" id="tPatient">Patient controls</button></div></div>`;
+  const plain = x => String(x || '').replace(/<(svg|table|figure)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const now = st.do || (st.q && st.q.prompt) || plain(st.text).split(/(?<=[.?:])\s/)[0];
+  const body = T.min
+    ? `<p class="now">${esc(now)}</p>${st.q && !T.done ? '<button class="btn accent" id="tOpenQ">Answer the question</button>' : nextBtn}`
+    : `<p class="muted small" style="margin:0">${esc(L.goal)}</p>
+    <div class="steps" role="img" aria-label="Step ${T.si + 1} of ${L.steps.length}">${L.steps.map((s, i) => `<i class="${i < T.si ? 'done' : i === T.si ? 'cur' : ''}"></i>`).join('')}</div>
+    <div class="stepbox">${st.text ? `<div class="txt">${st.text}</div>` : ''}${st.do ? `<p class="do">${esc(st.do)}</p>` : ''}${!st.see && st.hl || st.do ? (st.hl && st.hl.some(id => WHERE[id]) ? `<div class="where"><span><b>${st.do ? 'Where' : 'Red box'}:</b> ${st.hl.map(id => WHERE[id]).filter(Boolean).map(esc).join(' · ')}</span><button class="btn sm" id="tShow">Show me</button></div>` : '') : ''}${st.q ? qHTML(st.q) : ''}<div id="stepFb"></div></div>${L.fence ? '<div id="lessonFence"></div>' : ''}
+    <div class="row" style="margin-top:10px;justify-content:space-between"><span class="row"><button class="btn sm" id="tPrev"${T.si === 0 ? ' disabled' : ''}>Back</button><button class="btn sm" id="tRestart">Restart lesson</button></span>${nextBtn}</div>`;
+  const h = `<section class="card lesson${T.min ? ' min' : ''}" aria-label="Lesson"><div class="les-head"><div><span class="kick">Active learning · Lesson ${T.li + 1} of ${LESSONS.length} · Step ${T.si + 1} of ${L.steps.length}</span><h2>${esc(L.title)}</h2></div>
+    <span class="row"><button class="btn sm" id="tList" aria-expanded="${!!T.list}">All lessons</button><button class="btn sm" id="tMin" aria-expanded="${!T.min}">${T.min ? 'Expand lesson' : 'Minimize'}</button></span></div>
+    ${T.list ? list : ''}<div class="les-body">${body}</div></section>`;
   $('toolPanel').innerHTML = h;
   if (L.fence) { $('lessonFence').appendChild(fc); fc.hidden = false; }
-  $('tLesson').addEventListener('change', e => startLesson(+e.target.value));
-  $('tPatient').addEventListener('click', () => C.openDrawer('instDrawer'));
-  $('tPrev').addEventListener('click', () => enterStep(Math.max(0, T.si - 1)));
-  $('tRestart').addEventListener('click', () => startLesson(T.li));
-  $('tNext').addEventListener('click', next);
-  const sm = $('tShow'); if (sm) sm.addEventListener('click', () => showMe(st.hl));
+  const on = (id, f) => { const el = $(id); if (el) el.addEventListener('click', f); };
+  on('tMin', () => { T.min = !T.min; C.store.set('ppl.teach.min', T.min); keepAnswer(render); $('tMin').focus(); });
+  on('tOpenQ', () => { T.min = false; C.store.set('ppl.teach.min', false); render(); $('tMin').focus(); });
+  on('tList', () => { T.list = !T.list; keepAnswer(render); $('tList').focus(); });
+  document.querySelectorAll('[data-lesson]').forEach(b => b.addEventListener('click', () => { T.list = false; startLesson(+b.dataset.lesson); $('tList').focus(); }));
+  on('tPatient', () => C.openDrawer('instDrawer'));
+  on('tPrev', () => enterStep(Math.max(0, T.si - 1)));
+  on('tRestart', () => startLesson(T.li));
+  on('tNext', next);
+  const sm = $('tShow'); if (sm) sm.addEventListener('click', () => showMe(T.done ? lookIds(st) : st.hl));
   const sb = $('qSubmit'); if (sb) sb.addEventListener('click', () => submitQ(st.q));
   updateFb();
 }
@@ -2430,7 +2608,7 @@ function submitQ(q) {
   if (T.answered.reveal) T.done = true;
   S.logAction('answer', { q: `L${T.li + 1}S${T.si + 1}`, value: v, correct: ok });
   if (ok) T.done = true;
-  updateFb(); const n = $('tNext'); if (n) n.disabled = !T.done;
+  updateFb(); mark(); const n = $('tNext'); if (n) n.disabled = !T.done;
 }
 function updateFb() {
   const st = LESSONS[T.li].steps[T.si], el = $('stepFb'); if (!el) return;
@@ -2440,18 +2618,19 @@ function updateFb() {
     : `<div class="fb no"><b>Not quite.</b> Look again at the monitor and try once more. (After a second try, the answer and explanation are shown.)</div>`;
   else if (st.check && T.done) h = `<div class="fb ok"><b>Done.</b> ${esc(st.ok || '')}</div>`;
   else if (st.check) h = '<div class="muted small" style="margin-top:6px">Waiting for you to do this on the pacemaker…</div>';
-  if (el.innerHTML !== h) el.innerHTML = h;
+  if (T.done && st.see) h += `<div class="lookline"><span><b>Red box:</b> ${esc(st.see)}.</span>${lookIds(st).length ? '<button class="btn sm" data-look>Show me</button>' : ''}</div>`;
+  if (el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = h; const b = el.querySelector('[data-look]'); if (b) b.addEventListener('click', () => showMe(lookIds(st))); }
 }
 function next() {
   const L = LESSONS[T.li];
   if (T.si < L.steps.length - 1) { enterStep(T.si + 1); return; }
   T.progress[T.li] = true; C.store.set('ppl.teach.progress', T.progress);
   if (T.li < LESSONS.length - 1) { startLesson(T.li + 1); C.toast(`Lesson ${T.li} complete.`); }
-  else { C.highlight([]); C.toast('All lessons complete. Next: Practice, then Check off.'); render(); }
+  else { T.finished = true; C.toast('All lessons complete. Next: Practice, then Check off.'); render(); }
 }
 C.hooks.slow.push(() => {
   const st = LESSONS[T.li].steps[T.si];
-  if (st.check && !T.done) { let ok = false; try { ok = st.check(); } catch (e) { ok = false; } if (ok) { T.done = true; const n = $('tNext'); if (n) n.disabled = false; } }
+  if (st.check && !T.done) { let ok = false; try { ok = st.check(); } catch (e) { ok = false; } if (ok) { T.done = true; const n = $('tNext'); if (n) n.disabled = false; mark(); } }
   updateFb();
 });
 
@@ -2463,6 +2642,7 @@ $('tbExpl').hidden = true;
 C.buildInstructor('Patient controls change the physiology live. Restart the lesson to return to its original patient.');
 $('instTitle').textContent = 'Patient controls';
 S.listeners.push((action, d) => { if (action === 'rap' && d && d.on === false && d.result) C.toast(`RAP ended: ${d.result}.`); });
+$('bedsideToggle').addEventListener('click', () => foldBedside($('bedsideFold').hidden));
 C.start();
 startLesson(0);
 })();
